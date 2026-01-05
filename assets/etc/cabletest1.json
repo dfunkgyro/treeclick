@@ -1,0 +1,3672 @@
+{
+  "intents": [
+    {
+      "id": "cabletest1_a1",
+      "name": "Cable Test1 A1",
+      "on_yes": "cabletest1_a2",
+      "on_no": "signalling_all",
+      "question": "\n\n      Cable Testing - View Verification and Function testing process?"
+    },
+    {
+      "id": "cabletest1_a2",
+      "name": "Cable Test1 A2",
+      "on_yes": "cableverification1_a1",
+      "on_no": "cabletest1_a3",
+      "question": "\n\n      Explaining the verification of cables \n\n      or start Cable Testing?"
+    },
+    {
+      "id": "cabletest1_a3",
+      "name": "Cable Test1 A3",
+      "on_yes": "cabletest1_a4",
+      "on_no": "cabletest1_a2",
+      "question": "\n\n      What is Verification - \n\n      Verification is Wire Proving a circuit to its intended design?"
+    },
+    {
+      "id": "cabletest1_a4",
+      "name": "Cable Test1 A4",
+      "on_yes": "cabletest1_a5",
+      "on_no": "cabletest1_a3",
+      "question": "\n\n      Verification is Wire Proving circuit architecture is as per design intention?"
+    },
+    {
+      "id": "cabletest1_a5",
+      "name": "Cable Test1 A5",
+      "on_yes": "cabletest1_b1",
+      "on_no": "cabletest1_a4",
+      "question": "\n\n      Verification is proving the correct wire to the correct termination and position?"
+    },
+    {
+      "id": "cabletest1_b1",
+      "name": "Cable Test1 B1",
+      "on_yes": "cabletest1_b2",
+      "on_no": "cabletest1_a5",
+      "question": "\n\n      What is Correlation - \n\n      Hand Tracing?"
+    },
+    {
+      "id": "cabletest1_b2",
+      "name": "Cable Test1 B2",
+      "on_yes": "cabletest1_b3",
+      "on_no": "cabletest1_b1",
+      "question": "\n\n      What is Correlation - \n\n      Continuity Testing?"
+    },
+    {
+      "id": "cabletest1_b3",
+      "name": "Cable Test1 B3",
+      "on_yes": "cabletest1_b4",
+      "on_no": "cabletest1_b2",
+      "question": "\n\n      What is Correlation - \n\n      Wire Count?"
+    },
+    {
+      "id": "cabletest1_b4",
+      "name": "Cable Test1 B4",
+      "on_yes": "cabletest1_c1",
+      "on_no": "cabletest1_b3",
+      "question": "\n\n      What is Correlation - \n\n      Profiling, \n      does the drawings and physical site agree?"
+    },
+    {
+      "id": "cabletest1_c1",
+      "name": "Cable Test1 C1",
+      "on_yes": "cabletest1_c2",
+      "on_no": "cabletest1_b4",
+      "question": "\n\n      Multi core / Multi pair cables carry a higher risk of cores touching?"
+    },
+    {
+      "id": "cabletest1_c2",
+      "name": "Cable Test1 C2",
+      "on_yes": "cabletest1_d1",
+      "on_no": "cabletest1_c1",
+      "question": "\n\n      Multi core / Multi pair cables carry a higher risk \n      of circuit migration from insulation degradation?"
+    },
+    {
+      "id": "cabletest1_d1",
+      "name": "Cable Test1 D1",
+      "on_yes": "cabletest1_d2",
+      "on_no": "cabletest1_c2",
+      "question": "\n\n      Concentric cables carries a lower risk as it has: \n\n      a solid inner core (Bx) \n      insulation \n      spiral outer core (Nx) \n      Outer insulation?"
+    },
+    {
+      "id": "cabletest1_d2",
+      "name": "Cable Test1 D2",
+      "on_yes": "cabletest1_d3",
+      "on_no": "cabletest1_d1",
+      "question": "\n\n      Concentric cables carries a lower risk of inner to inner core \n      circuit migration due to the physical make up of the cable?"
+    },
+    {
+      "id": "cabletest1_d3",
+      "name": "Cable Test1 D3",
+      "on_yes": "cabletest1_e1",
+      "on_no": "cabletest1_d2",
+      "question": "\n\n      Very important to know the cable type before making an Irregular Adjustment.  \n      As it will dictate the risk assessment and scope of testing?"
+    },
+    {
+      "id": "cabletest1_e1",
+      "name": "Cable Test1 E1",
+      "on_yes": "cabletest1_e2",
+      "on_no": "cabletest1_d3",
+      "question": "\n\n      Insulation Resistance testing (IR Testing) - Meggering \n\n      Applies a high voltage to the circuit \n      and measures the amount of current \n      that flows through the insulation?"
+    },
+    {
+      "id": "cabletest1_e2",
+      "name": "Cable Test1 E2",
+      "on_yes": "cabletest1_e3",
+      "on_no": "cabletest1_e1",
+      "question": "\n\n      Insulation Resistance testing (IR Testing) - Meggering \n\n      If no current is measured in Insulation Resistance testing, \n      this confirms insulation is good between the cables being tested?"
+    },
+    {
+      "id": "cabletest1_e3",
+      "name": "Cable Test1 E3",
+      "on_yes": "cabletest1_e4",
+      "on_no": "cabletest1_e2",
+      "question": "\n\n      Meggering is carried out on a cable, wires and cables are different. \n\n      A cable have multiple wires within and the wires contain core conductors. \n\n\n      A cable (two or more wires) require meggering \n      to test insulation between the wires in the cable?"
+    },
+    {
+      "id": "cabletest1_e4",
+      "name": "Cable Test1 E4",
+      "on_yes": "cabletest1_e5",
+      "on_no": "cabletest1_e3",
+      "question": "\n\n      Insulation Resistance testing (IR Testing) - Meggering \n\n      Rule of thumb \n      Set Megger meter to double the normal circuit operating voltage?"
+    },
+    {
+      "id": "cabletest1_e5",
+      "name": "Cable Test1 E5",
+      "on_yes": "cabletest1_f1",
+      "on_no": "cabletest1_e4",
+      "question": "\n\n      Insulation Resistance testing (IR Testing) - Meggering \n\n      Rule of thumb \n      Bx100 circuit, set Megger meter to 200V or above (250V) setting. \n\n      or for a 230V circuit, then set Megger meter to 500v?"
+    },
+    {
+      "id": "cabletest1_f1",
+      "name": "Cable Test1 F1",
+      "on_yes": "cabletest1_f2",
+      "on_no": "cabletest1_e5",
+      "question": "\n\n      Procedure PR0912 states Insulation Resistance of new or existing cable must be 10MΩ Ohms or greater?"
+    },
+    {
+      "id": "cabletest1_f2",
+      "name": "Cable Test1 F2",
+      "on_yes": "cabletest1_f3",
+      "on_no": "cabletest1_f1",
+      "question": "\n\n      Procedure PR0912 states if Insulation Resistance is less than 10MΩ Ohms \n      then it must be escalated to the senior on call Duty Signal Manager (DSM)?"
+    },
+    {
+      "id": "cabletest1_f3",
+      "name": "Cable Test1 F3",
+      "on_yes": "cabletest1_f4",
+      "on_no": "cabletest1_f2",
+      "question": "\n\n      Procedure PR0912 states 500K Ω Ohms (is same as 0.5MΩ Ohms). \n      This is the low threshold that the DSM will keep a cable in commision?"
+    },
+    {
+      "id": "cabletest1_f4",
+      "name": "Cable Test1 F4",
+      "on_yes": "cabletest1_f5",
+      "on_no": "cabletest1_f3",
+      "question": "\n\n      Procedure PR0912 states Cable Insulation Resistance below 250K Ω Ohms (0.25MΩ Ohms) \n      Then the cores within the wire that form the cable is in trouble, \n\n      must be escalated to DSM immediately?"
+    },
+    {
+      "id": "cabletest1_f5",
+      "name": "Cable Test1 F5",
+      "on_yes": "cabletest1_f6",
+      "on_no": "cabletest1_f4",
+      "question": "\n\n      Procedure PR0912 states a Time Domain Reflectometer (TDR meter) is used when: \n\n      There is a cable fault. \n      It is used to determine the Dielectric Constant?"
+    },
+    {
+      "id": "cabletest1_f6",
+      "name": "Cable Test1 F6",
+      "on_yes": "cabletest1_f7",
+      "on_no": "cabletest1_f5",
+      "question": "\n\n      Procedure PR0912 states that the Dielectric Constant of the core \n      (the core in the wire that makes up the cable) \n\n      Is a measure of its ability to store electrical energy. \n      The TDR meter determines how much electric flux the core holds and the impedance?"
+    },
+    {
+      "id": "cabletest1_f7",
+      "name": "Cable Test1 F7",
+      "on_yes": "cabletest1_f8",
+      "on_no": "cabletest1_f6",
+      "question": "\n\n      Procedure PR0912 states that for Optical Fibre cable \n\n      A Optical Time Domain Reflectometer (OTDR meter) is used?"
+    },
+    {
+      "id": "cabletest1_f8",
+      "name": "Cable Test1 F8",
+      "on_yes": "cabletest1_g1",
+      "on_no": "cabletest1_f7",
+      "question": "\n\n      The OTDR meter tests the integrity of a optical fiber cable \n      and is used for the building, certifying, maintaining, \n      and troubleshooting fiber optic systems?"
+    },
+    {
+      "id": "cabletest1_g1",
+      "name": "Cable Test1 G1",
+      "on_yes": "cabletest1_g2",
+      "on_no": "cabletest1_f8",
+      "question": "\n\n      Polarity Test \n\n      When testing a two core cable a polarity test is carried out?"
+    },
+    {
+      "id": "cabletest1_g2",
+      "name": "Cable Test1 G2",
+      "on_yes": "cabletest1_g3",
+      "on_no": "cabletest1_g1",
+      "question": "\n\n      The Polarity Test is carried out by putting a DC battery on one end \n      and a meter on the other end to prove correct polarity, \n      and ensure cores have not been crossed?"
+    },
+    {
+      "id": "cabletest1_g3",
+      "name": "Cable Test1 G3",
+      "on_yes": "cabletest1_g4",
+      "on_no": "cabletest1_g2",
+      "question": "\n\n      Earth Test \n\n      When testing Earth Resistance, \n      the test is made from pre-determined Test Core to earth \n      with a meter at one end and a test loop (Strap) at the far end?"
+    },
+    {
+      "id": "cabletest1_g4",
+      "name": "Cable Test1 G4",
+      "on_yes": "cabletest1_g5",
+      "on_no": "cabletest1_g3",
+      "question": "\n\n      The Earth Resistance (Ω Ohms) reading should be lower than the lowest core resistance. \n\n\n      This important so that if earth fault occurs, \n      electricity will take earth route as its should have the lowest impedance?"
+    },
+    {
+      "id": "cabletest1_g5",
+      "name": "Cable Test1 G5",
+      "on_yes": "cabletest1_g6",
+      "on_no": "cabletest1_g4",
+      "question": "\n\n      Types of Cable Faults - \n\n      Crossed Cores (Insulation / Cable repair) \n\n      Open Circuit Cores \n\n      Core to Core \n\n      Core to Earth?"
+    },
+    {
+      "id": "cabletest1_g6",
+      "name": "Cable Test1 G6",
+      "on_yes": "cabletest1_g7",
+      "on_no": "cabletest1_g5",
+      "question": "\n\n      Multi Core Cable Test 1 - \n\n      (i) Cores Intact - \n      Test identifies Crossed Cores and O/C Cores?"
+    },
+    {
+      "id": "cabletest1_g7",
+      "name": "Cable Test1 G7",
+      "on_yes": "cabletest1_g8",
+      "on_no": "cabletest1_g6",
+      "question": "\n\n      Multi Core Cable Test 2 - \n\n      (ii) Cores In-Contact - \n      Test identifies Cores not in-contact with other cores?"
+    },
+    {
+      "id": "cabletest1_g8",
+      "name": "Cable Test1 G8",
+      "on_yes": "cabletest1_g9",
+      "on_no": "cabletest1_g7",
+      "question": "\n\n      Multi Core Cable Test 2 (Cores In-Contact) - \n\n      should be tested with a Spider (Wig// Bunch) Tester?"
+    },
+    {
+      "id": "cabletest1_g9",
+      "name": "Cable Test1 G9",
+      "on_yes": "cabletest1_g10",
+      "on_no": "cabletest1_g8",
+      "question": "\n\n      Multi Core Cable Test 2 (Cores In-Contact) - \n\n      Spider (Wig// Bunch) Tester saves time when testing, \n      and if multicore cable is degraded the insulation resistance reading \n      is even lower (like resistors in parallel) highlighting faults even more?"
+    },
+    {
+      "id": "cabletest1_g10",
+      "name": "Cable Test1 G10",
+      "on_yes": "cabletest1_g11",
+      "on_no": "cabletest1_g9",
+      "question": "\n\n      Multi Core Cable Test 2 (Cores In-Contact) - \n\n      Spider (Wig// Bunch) Tester Is better method for new cable. \n      However for Annual core to core Insulation testing \n      then a Megger without Spider is best?"
+    },
+    {
+      "id": "cabletest1_g11",
+      "name": "Cable Test1 G11",
+      "on_yes": "cabletest1_g12",
+      "on_no": "cabletest1_g10",
+      "question": "\n\n      Multi Core Cable Test 3 - \n\n      (iii) Cores In-Contact with Earth - \n      Test identifies Cores not in-contact with Earth?"
+    },
+    {
+      "id": "cabletest1_g12",
+      "name": "Cable Test1 G12",
+      "on_yes": "cabletest1_g13",
+      "on_no": "cabletest1_g11",
+      "question": "\n\n      Multi Core Cable Test 3 (Cores In-Contact with Earth) - \n\n      This will be tested with a Megger + a Spider?"
+    },
+    {
+      "id": "cabletest1_g13",
+      "name": "Cable Test1 G13",
+      "on_yes": "cabletest1_h1",
+      "on_no": "cabletest1_g12",
+      "question": "\n\n      Multi Core Cable Test 3 (Cores In-Contact with Earth) - \n\n      If an Earth exist it will only be on one core, \n      as multiple cores to earth would have shown in Test 2 Cores in Contact?"
+    },
+    {
+      "id": "cabletest1_h1",
+      "name": "Cable Test1 H1",
+      "on_yes": "cabletest1_h2",
+      "on_no": "cabletest1_g13",
+      "question": "\n\n      Testing in Ω Ohms setting would show a core thats dead (in contact) to earth. \n      But it can potentially miss a partial degraded core to earth. \n\n      Therefore must use MΩ setting to get an accurate insulation test reading?"
+    },
+    {
+      "id": "cabletest1_h2",
+      "name": "Cable Test1 H2",
+      "on_yes": "cabletest1_h3",
+      "on_no": "cabletest1_h1",
+      "question": "\n\n      Resistance values of a Multi-Core cable - \n\n      Set test meter to lowest resistive setting (not on Bell setting)?"
+    },
+    {
+      "id": "cabletest1_h3",
+      "name": "Cable Test1 H3",
+      "on_yes": "cabletest1_h4",
+      "on_no": "cabletest1_h2",
+      "question": "\n\n      Test Resistance values of meter leads?"
+    },
+    {
+      "id": "cabletest1_h4",
+      "name": "Cable Test1 H4",
+      "on_yes": "cabletest1_i1",
+      "on_no": "cabletest1_h3",
+      "question": "\n\n      Test Resistance values of test loop (Straps)?"
+    },
+    {
+      "id": "cabletest1_i1",
+      "name": "Cable Test1 I1",
+      "on_yes": "cabletest1_i2",
+      "on_no": "cabletest1_h4",
+      "question": "\n\n      Zero out your meter, to the meter leads and test loop resistance value, \n      or record resistance to be deducted later on?"
+    },
+    {
+      "id": "cabletest1_i2",
+      "name": "Cable Test1 I2",
+      "on_yes": "cabletest1_i3",
+      "on_no": "cabletest1_i1",
+      "question": "\n\n      Recording as you go, tell the test assistant put the loop (Strap) on and come off, strap on c1 strap off c1?"
+    },
+    {
+      "id": "cabletest1_i3",
+      "name": "Cable Test1 I3",
+      "on_yes": "cabletest1_i4",
+      "on_no": "cabletest1_i2",
+      "question": "\n\n      Tester put meter on C1, tell the test assistant strap on c1, record results, tell test assistant strap off c1?"
+    },
+    {
+      "id": "cabletest1_i4",
+      "name": "Cable Test1 I4",
+      "on_yes": "cabletest1_j1",
+      "on_no": "cabletest1_i3",
+      "question": "\n\n      Use the equation L1 = C1+C3 , L2 = C1+C2 , L3 = C2+C3 . \n\n       note: \n       'C' means - Core \n       'L' is the core resistance. \n\n\n      ((L1 + L2) - L3) / 2 = Test Core Resistance?"
+    },
+    {
+      "id": "cabletest1_j1",
+      "name": "Cable Test1 J1",
+      "on_yes": "cabletest1_j2",
+      "on_no": "cabletest1_i4",
+      "question": "\n\n      The 'Test Core' is normally designated as Core 1?"
+    },
+    {
+      "id": "cabletest1_j2",
+      "name": "Cable Test1 J2",
+      "on_yes": "cabletest1_j3",
+      "on_no": "cabletest1_j1",
+      "question": "\n\n      Using the Test Core (ie; Core 1) as reference\n      Measure each Core in turn to Core 1 \n\n      Now subtract the Test core resistance value (calculated earlier from the equation)?"
+    },
+    {
+      "id": "cabletest1_j3",
+      "name": "Cable Test1 J3",
+      "on_yes": "cabletest1_k1",
+      "on_no": "cabletest1_j2",
+      "question": "\n\n      Using the Test Core (ie; Core 1) as reference\n      Now subtract the Test core resistance value (calculated earlier from the equation), \n      from each core reading to get each individual core resistance value?"
+    },
+    {
+      "id": "cabletest1_k1",
+      "name": "Cable Test1 K1",
+      "on_yes": "cabletest1_k2",
+      "on_no": "cabletest1_j3",
+      "question": "\n\n      Testing a Multi-Core (1) Cores Intact test - \n      Requires a test assistance at the other end with a test Loop (Strap)?"
+    },
+    {
+      "id": "cabletest1_k2",
+      "name": "Cable Test1 K2",
+      "on_yes": "cabletest1_k3",
+      "on_no": "cabletest1_k1",
+      "question": "\n\n      Testing a Multi-Core (1) Cores Intact test - \n      Use the Test Core (ie; Core 1) as reference to test \n\n      each individual core. \n\n      This test identifies Crossed Cores and O/C?"
+    },
+    {
+      "id": "cabletest1_k3",
+      "name": "Cable Test1 K3",
+      "on_yes": "cabletest1_k4",
+      "on_no": "cabletest1_k2",
+      "question": "\n\n      Testing a Multi-Core (1) Cores Intact test - \n      Use the Test Core (ie; Core 1) as reference to test \n\n      the Internal 'Earth Core' (if applicable) \n      and the Local Earth?"
+    },
+    {
+      "id": "cabletest1_k4",
+      "name": "Cable Test1 K4",
+      "on_yes": "cabletest1_k5",
+      "on_no": "cabletest1_k3",
+      "question": "\n\n      Testing a Multi-Core (1) Cores Intact test - \n      Earth Resistance reading should be lower than the lowest core resistance \n\n      Earth readings should be recorded?"
+    },
+    {
+      "id": "cabletest1_k5",
+      "name": "Cable Test1 K5",
+      "on_yes": "cabletest1_k6",
+      "on_no": "cabletest1_k4",
+      "question": "\n\n      Testing a Multi-Core (1) Cores Intact test - \n      If Crossed or O/C Cores are identified: \n      They must be proved \n      Rectified \n      and the entire test must be repeated before progressing?"
+    },
+    {
+      "id": "cabletest1_k6",
+      "name": "Cable Test1 K6",
+      "on_yes": "cabletest1_k7",
+      "on_no": "cabletest1_k5",
+      "question": "\n\n      Testing a Multi-Core (2) Cores In-Contact test - \n      Use a Megger and Spider to test each core to all other cores \n\n\n      (excluding Earth Core / local Earth stud)?"
+    },
+    {
+      "id": "cabletest1_k7",
+      "name": "Cable Test1 K7",
+      "on_yes": "cabletest1_k8",
+      "on_no": "cabletest1_k6",
+      "question": "\n\n      Testing a Multi-Core (2) Cores In-Contact test - \n      Use a Megger and Spider test identifies cores not in-contact with other cores \n      (Interconnections, Short circuits)?"
+    },
+    {
+      "id": "cabletest1_k8",
+      "name": "Cable Test1 K8",
+      "on_yes": "cabletest1_k9",
+      "on_no": "cabletest1_k7",
+      "question": "\n\n      Testing a Multi-Core (2) Cores In-Contact test - \n\n      When using a Megger \n      Set the test voltage to twice the value of the normal circuit voltage?"
+    },
+    {
+      "id": "cabletest1_k9",
+      "name": "Cable Test1 K9",
+      "on_yes": "cabletest1_k10",
+      "on_no": "cabletest1_k8",
+      "question": "\n\n      Testing a Multi-Core (2) Cores In-Contact test - \n      If using a Megger without the Spider \n      then test each core to all other cores individually \n      (eg; core 1 to all, core 2 to all, etc)?"
+    },
+    {
+      "id": "cabletest1_k10",
+      "name": "Cable Test1 K10",
+      "on_yes": "cabletest1_k11",
+      "on_no": "cabletest1_k9",
+      "question": "\n\n      Testing a Multi-Core (2) Cores In-Contact test - \n      If interconnections, short circuit cores are identified: \n      They must be proved \n      Rectified \n      and the entire test must be repeated before progressing?"
+    },
+    {
+      "id": "cabletest1_k11",
+      "name": "Cable Test1 K11",
+      "on_yes": "cabletest1_k12",
+      "on_no": "cabletest1_k10",
+      "question": "\n\n      Testing a Multi-Core (3) Cores In-Contact with Earth test - \n      Use a Megger and Spider to test all cores to Earth \n\n\n      This test identifies Cores not in-contact with Earth?"
+    },
+    {
+      "id": "cabletest1_k12",
+      "name": "Cable Test1 K12",
+      "on_yes": "cabletest1_k13",
+      "on_no": "cabletest1_k11",
+      "question": "\n\n      Testing a Multi-Core (3) Cores In-Contact with Earth test - \n\n      A 0Ω reading indicates that a Core is down to Earth \n\n      You must then drop off one core at a time from the Spider, \n      until you get an adequate reading (500KΩ minimum)?"
+    },
+    {
+      "id": "cabletest1_k13",
+      "name": "Cable Test1 K13",
+      "on_yes": "cabletest1_k14",
+      "on_no": "cabletest1_k12",
+      "question": "\n\n      Testing a Multi-Core (3) Cores In-Contact with Earth test - \n      Re-proved the last Core remove as the faulty core \n      Rectified \n      and the entire test must be repeated before progressing?"
+    },
+    {
+      "id": "cabletest1_k14",
+      "name": "Cable Test1 K14",
+      "on_yes": "cabletest1_l1",
+      "on_no": "cabletest1_k13",
+      "question": "\n\n      Important! \n\n      Once all Meggering is complete ensure all cores are discharged to EARTH?"
+    },
+    {
+      "id": "cabletest1_l1",
+      "name": "Cable Test1 L1",
+      "on_yes": "cabletest1_l2",
+      "on_no": "cabletest1_k14",
+      "question": "\n\n      Forms: For New Cable Installations or a large Multicore (>14 cores) use: \n\n      F0684 - AO Signals Cable Test Forms?"
+    },
+    {
+      "id": "cabletest1_l2",
+      "name": "Cable Test1 L2",
+      "on_yes": "cabletest1_m1",
+      "on_no": "cabletest1_l1",
+      "question": "\n\n      Forms: For Annual Cable Insulation Tests (Meggering) (<14 cores) use: \n\n      F0747 AO Signals Cable Megger Test Form?"
+    },
+    {
+      "id": "cabletest1_m1",
+      "name": "Cable Test1 M1",
+      "on_yes": "cabletest1_m2",
+      "on_no": "cabletest1_l2",
+      "question": "\n\n      Check Marker (LUL) Standards - \n\n      Installation / Testing / Modification / Recovery - \n\n      Blue Paper Copies \n      Pink Paper Copies \n      White Paper Copies?"
+    },
+    {
+      "id": "cabletest1_m2",
+      "name": "Cable Test1 M2",
+      "on_yes": "cabletest1_m3",
+      "on_no": "cabletest1_m1",
+      "question": "\n\n      Check Marker (LUL) Standards - \n      Installation / Testing / Modification / Recovery - \n\n      Blue Paper Copies \n      Instalation Copy, check marked by 'Installer' to record progress of Installation?"
+    },
+    {
+      "id": "cabletest1_m3",
+      "name": "Cable Test1 M3",
+      "on_yes": "cabletest1_m4",
+      "on_no": "cabletest1_m2",
+      "question": "\n\n      Check Marker (LUL) Standards - \n      Installation / Testing / Modification / Recovery - \n\n      Pink Paper Copies \n      Tester Copy, check marked by 'Tester' to record progress of Commissioning?"
+    },
+    {
+      "id": "cabletest1_m4",
+      "name": "Cable Test1 M4",
+      "on_yes": "cabletest1_n1",
+      "on_no": "cabletest1_m3",
+      "question": "\n\n      Check Marker (LUL) Standards - \n      Installation / Testing / Modification / Recovery - \n\n      White Paper Copies \n\n      Commissioned Copy, 'As Built' Copy?"
+    },
+    {
+      "id": "cabletest1_n1",
+      "name": "Cable Test1 N1",
+      "on_yes": "cabletest1_n2",
+      "on_no": "cabletest1_m4",
+      "question": "\n\n      Both Installer and Tester to use unique colour - \n\n      Colour should be identified by Signing and Dating the sheet?"
+    },
+    {
+      "id": "cabletest1_n2",
+      "name": "Cable Test1 N2",
+      "on_yes": "cabletest1_o1",
+      "on_no": "cabletest1_n1",
+      "question": "\n\n      Note: LUL installers also Test \n\n      So the intaller is able to Check Mark the Blue Paper copy using unique colour?"
+    },
+    {
+      "id": "cabletest1_o1",
+      "name": "Cable Test1 O1",
+      "on_yes": "cabletest1_o2",
+      "on_no": "cabletest1_n2",
+      "question": "\n\n      Circuit Colours on a print: - \n\n      BLACK - A commissioned circuit?"
+    },
+    {
+      "id": "cabletest1_o2",
+      "name": "Cable Test1 O2",
+      "on_yes": "cabletest1_o3",
+      "on_no": "cabletest1_o1",
+      "question": "\n\n      Circuit Colours on a print: - \n\n      RED - A modification or Alteration to a circuit \n\n      (Alteration - to change form or structure to circuitry) \n      (Modification - to make partial changes to circuit to improve it)?"
+    },
+    {
+      "id": "cabletest1_o3",
+      "name": "Cable Test1 O3",
+      "on_yes": "cabletest1_o4",
+      "on_no": "cabletest1_o2",
+      "question": "\n\n      Circuit Colours on a print: - \n\n      BLUE - A circuit is in stage works / commision at later date \n\n      (To stage work a circuit is to prepare it finely for a commit, \n      so it is working but uncommisioned)?"
+    },
+    {
+      "id": "cabletest1_o4",
+      "name": "Cable Test1 O4",
+      "on_yes": "cabletest1_o5",
+      "on_no": "cabletest1_o3",
+      "question": "\n\n      Circuit Colours on a print: - \n\n      BROWN - A circuit is in stage works / commision at an even later date \n\n      (To stage work a circuit (coloured brown) is to prepare for a commit at much more later date, \n      so it is working but uncommisioned)?"
+    },
+    {
+      "id": "cabletest1_o5",
+      "name": "Cable Test1 O5",
+      "on_yes": "cabletest1_p1",
+      "on_no": "cabletest1_o4",
+      "question": "\n\n      Circuit Colours on a print: - \n\n      GREEN - A circuit to be recovered?"
+    },
+    {
+      "id": "cabletest1_p1",
+      "name": "Cable Test1 P1",
+      "on_yes": "cabletest1_p2",
+      "on_no": "cabletest1_o5",
+      "question": "\n\n      To avoid confusion with design office colours \n      and colours used for modifying circuit drawings. \n\n      Installers and Testers MUST NOT use ink colours of: \n\n      BLACK, RED, BLUE, BROWN, GREEN, and ORANGE?"
+    },
+    {
+      "id": "cabletest1_p2",
+      "name": "Cable Test1 P2",
+      "on_yes": "cabletest1_p3",
+      "on_no": "cabletest1_p1",
+      "question": "\n\n      RED INK - \n      A circuit 'Alteration' - \n\n      Circuit is altered but functionality hasn't changed. \n      eg ; Faulty wires swapped over to a spare pair?"
+    },
+    {
+      "id": "cabletest1_p3",
+      "name": "Cable Test1 P3",
+      "on_yes": "cabletest1_p4",
+      "on_no": "cabletest1_p2",
+      "question": "\n\n      RED INK - \n      A circuit 'Modification' - \n\n      Circuit functionality has been changed, Modified?"
+    },
+    {
+      "id": "cabletest1_p4",
+      "name": "Cable Test1 P4",
+      "on_yes": "cabletest1_p5",
+      "on_no": "cabletest1_p3",
+      "question": "\n\n      If a circuit is Altered or Modified the Red Ink modification drawings are admended at site. \n\n      The DSIM's copy, \n      the Control Room T.O. copy \n      and Drawing Office copy is also admended?"
+    },
+    {
+      "id": "cabletest1_p5",
+      "name": "Cable Test1 P5",
+      "on_yes": "cabletest1_p6",
+      "on_no": "cabletest1_p4",
+      "question": "\n\n      Copies of RED INK modified drawings are not to be used for recording \n      the progress of a commissioning?"
+    },
+    {
+      "id": "cabletest1_p6",
+      "name": "Cable Test1 P6",
+      "on_yes": "cabletest1_p7",
+      "on_no": "cabletest1_p5",
+      "question": "\n\n      When removing an Irregular adjustment (Red Ink - modified drawings), \n\n      the removal will be actions in BLUE?"
+    },
+    {
+      "id": "cabletest1_p7",
+      "name": "Cable Test1 P7",
+      "on_yes": "cabletest1_p8",
+      "on_no": "cabletest1_p6",
+      "question": "\n\n      The drawing Alteration colours: \n\n      1st - RED \n      2nd - GREEN \n      3rd - BLUE \n      4th - ORANGE \n      5th - PURPLE \n      6th - BROWN?"
+    },
+    {
+      "id": "cabletest1_p8",
+      "name": "Cable Test1 P8",
+      "on_yes": "cabletest1_q1",
+      "on_no": "cabletest1_p7",
+      "question": "\n\n      S2530 Alteration removal will be actioned in BLUE, \n      if BLUE not available then next colour ORANGE is used, or PURPLE, or BROWN, etc?"
+    },
+    {
+      "id": "cabletest1_q1",
+      "name": "Cable Test1 Q1",
+      "on_yes": "cabletest1_q2",
+      "on_no": "cabletest1_p8",
+      "question": "\n\n      Correlation is a Design Activity the term meaning to carry out a survey with varying scope?"
+    },
+    {
+      "id": "cabletest1_q2",
+      "name": "Cable Test1 Q2",
+      "on_yes": "cabletest1_q3",
+      "on_no": "cabletest1_q1",
+      "question": "\n\n      Correlation includes: \n\n      Profiling \n      Wire Count \n      Continuity Test \n      Hand Trace - Hand trace also Verification)?"
+    },
+    {
+      "id": "cabletest1_q3",
+      "name": "Cable Test1 Q3",
+      "on_yes": "cabletest1_q4",
+      "on_no": "cabletest1_q2",
+      "question": "\n\n      Correlation (PROFILING) - \n\n      Profiling is checking that the drawings \n      and physical site conditions are in agreement \n      (eg; Location, position, labeling, equipment type, Aspects, \n      Cable type, (Relay racks, Fuse bays, CTB, etc))?"
+    },
+    {
+      "id": "cabletest1_q4",
+      "name": "Cable Test1 Q4",
+      "on_yes": "cabletest1_q5",
+      "on_no": "cabletest1_q3",
+      "question": "\n\n      Correlation (WIRE COUNT) - \n\n      Instructing a test assistant to prove a physical wire count \n      correlates to the prints / circuit diagrams?"
+    },
+    {
+      "id": "cabletest1_q5",
+      "name": "Cable Test1 Q5",
+      "on_yes": "cabletest1_q6",
+      "on_no": "cabletest1_q4",
+      "question": "\n\n      Correlation (CONTINUITY TEST) - \n\n      Using a continuity tester (Bell), \n      Bell test each subject wire TWICE \n      and Check MARK continuity test (CT)?"
+    },
+    {
+      "id": "cabletest1_q6",
+      "name": "Cable Test1 Q6",
+      "on_yes": "cabletest1_q7",
+      "on_no": "cabletest1_q5",
+      "question": "\n\n      A Tone continuity tester can hightlight an unexpected wire resistance with a tone change?"
+    },
+    {
+      "id": "cabletest1_q7",
+      "name": "Cable Test1 Q7",
+      "on_yes": "cabletest1_r1",
+      "on_no": "cabletest1_q6",
+      "question": "\n\n      Correlation (HAND TRACE) - \n\n      Ideally two hand tracers (one following the other) \n      will follow the wire end to end to positively prove it is to print / circuit drawing. \n      This will be Checked Marked 'HT'?"
+    },
+    {
+      "id": "cabletest1_r1",
+      "name": "Cable Test1 R1",
+      "on_yes": "cabletest1_r2",
+      "on_no": "cabletest1_q7",
+      "question": "\n\n      WIRE COUNT - Check Marks on wire counting prints are to be made with RED and GREEN ink ONLY, no other colours to be used?"
+    },
+    {
+      "id": "cabletest1_r2",
+      "name": "Cable Test1 R2",
+      "on_yes": "cabletest1_r3",
+      "on_no": "cabletest1_r1",
+      "question": "\n\n      WIRE COUNT - RED and GREEN check marks should be identified by: \n\n      Signing and Dating the sheet?"
+    },
+    {
+      "id": "cabletest1_r3",
+      "name": "Cable Test1 R3",
+      "on_yes": "cabletest1_r4",
+      "on_no": "cabletest1_r2",
+      "question": "\n\n      WIRE COUNT - GREEN check marking ink denotes where the drawings and site conditions are in agreement?"
+    },
+    {
+      "id": "cabletest1_r4",
+      "name": "Cable Test1 R4",
+      "on_yes": "cabletest1_s1",
+      "on_no": "cabletest1_r3",
+      "question": "\n\n      WIRE COUNT - RED check marking ink denotes a discrepancy / anomaly between the drawings and site conditions?"
+    },
+    {
+      "id": "cabletest1_s1",
+      "name": "Cable Test1 S1",
+      "on_yes": "cabletest1_s2",
+      "on_no": "cabletest1_r4",
+      "question": "\n\n      Correlation scope - \n\n      The scope of a correlation task should be set out by the AWC issuer?"
+    },
+    {
+      "id": "cabletest1_s2",
+      "name": "Cable Test1 S2",
+      "on_yes": "cabletest1_s3",
+      "on_no": "cabletest1_s1",
+      "question": "\n\n      Correlation scope - \n\n      The scope of a correlation task should be denoted on the: \n      print \n      circuit diagram \n      drawing \n\n      by a RED box?"
+    },
+    {
+      "id": "cabletest1_s3",
+      "name": "Cable Test1 S3",
+      "on_yes": "cabletest1_s4",
+      "on_no": "cabletest1_s2",
+      "question": "\n\n      Correlation scope - \n\n      The AWC issuer (Issue Certificate) should set out specific details (eg; Correlation to be undertaken; ie. Profile , WC, CT, HT)?"
+    },
+    {
+      "id": "cabletest1_s4",
+      "name": "Cable Test1 S4",
+      "on_yes": "cabletest1_s5",
+      "on_no": "cabletest1_s3",
+      "question": "\n\n      Correlation scope - \n\n      Where relay wire count schedules show circuit identities or destination of wires. \n\n      These should NOT be Checked Marked unless the AWC issuer has requested it?"
+    },
+    {
+      "id": "cabletest1_s5",
+      "name": "Cable Test1 S5",
+      "on_yes": "cabletest1_s6",
+      "on_no": "cabletest1_s4",
+      "question": "\n\n      Correlation scope - \n\n      Circuit identities on fuse bay schedules are to ticked (in green) if fuse label and schedule agree?"
+    },
+    {
+      "id": "cabletest1_s6",
+      "name": "Cable Test1 S6",
+      "on_yes": "cabletest1_s7",
+      "on_no": "cabletest1_s5",
+      "question": "\n\n      Correlation scope - \n\n      If circuit identities dont agree or no lable is fitting this should be shown as a discrepancy ' # '(in red)?"
+    },
+    {
+      "id": "cabletest1_s7",
+      "name": "Cable Test1 S7",
+      "on_yes": "cabletest1_t1",
+      "on_no": "cabletest1_s6",
+      "question": "\n\n      Correlation scope - \n\n      Where a discrepancy / anomaly is identified during Verification Task , \n      this will be investigated and findings marked on the wire Count drawings in RED ink?"
+    },
+    {
+      "id": "cabletest1_t1",
+      "name": "Cable Test1 T1",
+      "on_yes": "cabletest1_t2",
+      "on_no": "cabletest1_s7",
+      "question": "\n\n      New Works - \n\n      The scope of Functional testing (FT) Strap and Function can be reduce \n      with Verification (V) evidence. \n\n      This allows you to cut testing down to only one contact \n      either side of the circuit path under test?"
+    },
+    {
+      "id": "cabletest1_t2",
+      "name": "Cable Test1 T2",
+      "on_yes": "cabletest1_u1",
+      "on_no": "cabletest1_t1",
+      "question": "\n\n      Older Assets - \n\n      The scope of Functional testing (FT) Strap \n      and Function can not be reduced without a full Hand trace (HT) \n      and Wire Count(WC) of the entire circuit pathunder test \n      and additional one contact away either side proved?"
+    },
+    {
+      "id": "cabletest1_u1",
+      "name": "Cable Test1 U1",
+      "on_yes": "cabletest1_u2",
+      "on_no": "cabletest1_t2",
+      "question": "\n\n      Verification (Wire Proving) - \n\n      Wire Count (WC) \n      Continuity Test (CT) \n      Hand Trace (HT) will prove a wire?"
+    },
+    {
+      "id": "cabletest1_u2",
+      "name": "Cable Test1 U2",
+      "on_yes": "cabletest1_v1",
+      "on_no": "cabletest1_u1",
+      "question": "\n\n      Verification (Wire Proving) - \n\n      Circuit architecture is as per design intention. \n      Correct wire to correct positions. \n\n      WC + CT = * \n      WC + HT = ** \n      WC + CT + HT = *** (best wire proving method)?"
+    },
+    {
+      "id": "cabletest1_v1",
+      "name": "Cable Test1 V1",
+      "on_yes": "cabletest1_v2",
+      "on_no": "cabletest1_u2",
+      "question": "\n\n      Wire Count: \n\n      Ensuring the wire count is correct to print?"
+    },
+    {
+      "id": "cabletest1_v2",
+      "name": "Cable Test1 V2",
+      "on_yes": "cabletest1_v3",
+      "on_no": "cabletest1_v1",
+      "question": "\n\n      Wire Count: \n\n      Ensuring the wires is correctly labelled?"
+    },
+    {
+      "id": "cabletest1_v3",
+      "name": "Cable Test1 V3",
+      "on_yes": "cabletest1_v4",
+      "on_no": "cabletest1_v2",
+      "question": "\n\n      Wire Count: \n\n      Ensuring the wires is correctly beaded?"
+    },
+    {
+      "id": "cabletest1_v4",
+      "name": "Cable Test1 V4",
+      "on_yes": "cabletest1_v5",
+      "on_no": "cabletest1_v3",
+      "question": "\n\n      Wire Count: \n\n      Ensuring the wires is correctly crimped?"
+    },
+    {
+      "id": "cabletest1_v5",
+      "name": "Cable Test1 V5",
+      "on_yes": "cabletest1_w1",
+      "on_no": "cabletest1_v4",
+      "question": "\n\n      Wire Count: \n\n      Ensuring the wires has correct colour correlation to prints and drawings?"
+    },
+    {
+      "id": "cabletest1_w1",
+      "name": "Cable Test1 W1",
+      "on_yes": "cabletest1_w2",
+      "on_no": "cabletest1_v5",
+      "question": "\n\n      Continuity Test: \n\n      Wire Off For Testing (WOFT) both ends \n      and Continuity test (BELL) wire twice?"
+    },
+    {
+      "id": "cabletest1_w2",
+      "name": "Cable Test1 W2",
+      "on_yes": "cabletest1_w3",
+      "on_no": "cabletest1_w1",
+      "question": "\n\n      Hand Tracing: \n\n      Purest form of wire proving, \n      but also most intrusive \n\n      (may not be possible to do intrusive Hand Trace if there's a problem of wire degradation?"
+    },
+    {
+      "id": "cabletest1_w3",
+      "name": "Cable Test1 W3",
+      "on_yes": "cabletest1_x1",
+      "on_no": "cabletest1_w2",
+      "question": "\n\n      Wire Off For Testing (WOFT) - It must be insulated!!! \n\n      (Clapham Junction Signal WF138 disaster 1988)?"
+    },
+    {
+      "id": "cabletest1_x1",
+      "name": "Cable Test1 X1",
+      "on_yes": "cabletest1_x2",
+      "on_no": "cabletest1_w3",
+      "question": "\n\n      Verificaton Task - Parallel Paths \n\n      When a circuit has parallel paths it must be Hand Traced. \n      All parallel paths HT when there are more than two paths?"
+    },
+    {
+      "id": "cabletest1_x2",
+      "name": "Cable Test1 X2",
+      "on_yes": "cabletest1_y1",
+      "on_no": "cabletest1_x1",
+      "question": "\n\n      Verificaton Task - Parallel Paths \n\n      Best practice is to start at the single wire end \n      and Hand Trace and Check Mark back to the first relay contact in the parallel path, \n      the first relay contact then doesn't need to be HT \n      and can just be wire counted \n      (e.g. two wires counted) \n      individual wires are not proved to their destinations?"
+    },
+    {
+      "id": "cabletest1_y1",
+      "name": "Cable Test1 Y1",
+      "on_yes": "cabletest1_y2",
+      "on_no": "cabletest1_x2",
+      "question": "\n\n      Relay Labelling \n\n      If brackets are used e.g. (B)LJR the letter in brackets \n      This doesn't follow Signalling Nomenclature (Alphabet) \n      and can stand for anything e.g. Signalling Nomenclature B = Block, \n      but (B) in (B)LJR = Back (for Back Lock)?"
+    },
+    {
+      "id": "cabletest1_y2",
+      "name": "Cable Test1 Y2",
+      "on_yes": "cabletest1_z1_a1",
+      "on_no": "cabletest1_y1",
+      "question": "\n\n      MOD States - \n\n      How thw MOD state box is read is a manufacturer standard and not LUL. \n      So you must find Original Equipment Manufacturer (OEM) manual to find out?"
+    },
+    {
+      "id": "cabletest1_z1_a1",
+      "name": "Cable Test1 Z1 A1",
+      "on_yes": "cabletest1_z1_a2",
+      "on_no": "cabletest1_y2",
+      "question": "\n\n      Wire Installation - \n\n      If a new wire is added to a commissioned asset / fuse bay \n\n      The new check Marked print must remain on site?"
+    },
+    {
+      "id": "cabletest1_z1_a2",
+      "name": "Cable Test1 Z1 A2",
+      "on_yes": "cabletest1_z1_a3",
+      "on_no": "cabletest1_z1_a1",
+      "question": "\n\n      Wire Installation - \n\n      1. Run Wire  (tick) \n\n      2. Fit Labels  (L) \n\n      3. Continuity Test  (CT)?"
+    },
+    {
+      "id": "cabletest1_z1_a3",
+      "name": "Cable Test1 Z1 A3",
+      "on_yes": "cabletest1_z1_a4",
+      "on_no": "cabletest1_z1_a2",
+      "question": "\n\n      Wire Installation - \n\n      4. Crimp Both Ends  (P_). \n\n      Use Calibrated crimper. \n      A sample crimp (pre and post work) is to be made up on sample wire \n\n      Pre and Post work Wire crimp Samples will be: \n      labelled, \n      bagged \n      and kept as evidence for 3 months?"
+    },
+    {
+      "id": "cabletest1_z1_a4",
+      "name": "Cable Test1 Z1 A4",
+      "on_yes": "cabletest1_z1_a5",
+      "on_no": "cabletest1_z1_a3",
+      "question": "\n\n      Wire Installation - \n\n      5. Terminate both ends  (•) \n\n      6. Independent wire count (|)?"
+    },
+    {
+      "id": "cabletest1_z1_a5",
+      "name": "Cable Test1 Z1 A5",
+      "on_yes": "cabletest1_z1_b1",
+      "on_no": "cabletest1_z1_a4",
+      "question": "\n\n      Wire Installation - Labels \n\n      A Label is made for each end of the wire. \n\n      A RED label is used for Recovery and De-commissioning?"
+    },
+    {
+      "id": "cabletest1_z1_b1",
+      "name": "Cable Test1 Z1 B1",
+      "on_yes": "cabletest1_z1_b2",
+      "on_no": "cabletest1_z1_a5",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Run a different colour to that used in that location. e.g. Yellow Wire / Cable?"
+    },
+    {
+      "id": "cabletest1_z1_b2",
+      "name": "Cable Test1 Z1 B2",
+      "on_yes": "cabletest1_z1_b3",
+      "on_no": "cabletest1_z1_b1",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Wire /  cable not to be properly dressed in - it should stand out that it is temporary?"
+    },
+    {
+      "id": "cabletest1_z1_b3",
+      "name": "Cable Test1 Z1 B3",
+      "on_yes": "cabletest1_z1_b4",
+      "on_no": "cabletest1_z1_b2",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Labels should be added?"
+    },
+    {
+      "id": "cabletest1_z1_b4",
+      "name": "Cable Test1 Z1 B4",
+      "on_yes": "cabletest1_z1_b5",
+      "on_no": "cabletest1_z1_b3",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Site prints must be red inked.?"
+    },
+    {
+      "id": "cabletest1_z1_b5",
+      "name": "Cable Test1 Z1 B5",
+      "on_yes": "cabletest1_z1_b6",
+      "on_no": "cabletest1_z1_b4",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Additional copies of red inked prints should be sent over to the DSIM and Control Room T.O.?"
+    },
+    {
+      "id": "cabletest1_z1_b6",
+      "name": "Cable Test1 Z1 B6",
+      "on_yes": "cabletest1_z1_b7",
+      "on_no": "cabletest1_z1_b5",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Labels should be writen with Red ink on both sides. \n\n      SIDE 1 - \n      Location in SER \n      Terminal Number \n      Print page?"
+    },
+    {
+      "id": "cabletest1_z1_b7",
+      "name": "Cable Test1 Z1 B7",
+      "on_yes": "cabletest1_z1_c1",
+      "on_no": "cabletest1_z1_b6",
+      "question": "\n\n      When running a Temporary Wire / Cable for an Irregular Adjustment -  \n\n      Labels should be writen with Red ink on both sides. \n\n      SIDE 2 - \n      Grade \n      Name of installer (DSIM) \n      maybe licence number \n      Date installed  \n      AWC number \n      Signature?"
+    },
+    {
+      "id": "cabletest1_z1_c1",
+      "name": "Cable Test1 Z1 C1",
+      "on_yes": "cabletest1_z1_c2",
+      "on_no": "cabletest1_z1_b7",
+      "question": "\n\n      Wire Off - Proving \n\n      Scope determine by DSIM / Issuing Authority?"
+    },
+    {
+      "id": "cabletest1_z1_c2",
+      "name": "Cable Test1 Z1 C2",
+      "on_yes": "cabletest1_z1_c3",
+      "on_no": "cabletest1_z1_c1",
+      "question": "\n\n      Wire Off - Proving \n\n      Independent Pre Wire count to be carried out by 2nd competent person?"
+    },
+    {
+      "id": "cabletest1_z1_c3",
+      "name": "Cable Test1 Z1 C3",
+      "on_yes": "cabletest1_z1_c4",
+      "on_no": "cabletest1_z1_c2",
+      "question": "\n\n      Wire Off - Proving \n\n      Hand Trace is the purest form of wire proving but also most intrusive and connot always be achieved?"
+    },
+    {
+      "id": "cabletest1_z1_c4",
+      "name": "Cable Test1 Z1 C4",
+      "on_yes": "cabletest1_z1_c5",
+      "on_no": "cabletest1_z1_c3",
+      "question": "\n\n      Wire Off - Proving \n\n      Wire Count and Correlation to print; Correlate immediate location to everywhere the wire can reach?"
+    },
+    {
+      "id": "cabletest1_z1_c5",
+      "name": "Cable Test1 Z1 C5",
+      "on_yes": "cabletest1_z1_c6",
+      "on_no": "cabletest1_z1_c4",
+      "question": "\n\n      Wire Off - Proving \n\n      Electrically Prove; \n      Ensure train movements has stopped. \n      Prove which element holds the B potental first by testing to Earth or known return Bus Bar?"
+    },
+    {
+      "id": "cabletest1_z1_c6",
+      "name": "Cable Test1 Z1 C6",
+      "on_yes": "cabletest1_z1_c7",
+      "on_no": "cabletest1_z1_c5",
+      "question": "\n\n      Wire Off - Proving \n\n      Electrically Prove; \n      After proving B potential, Break Bx locally \n      (ensure , prove Nx remains) , \n      then test wire to host, \n      Break Nx locally (ensure , prove Bx remains)?"
+    },
+    {
+      "id": "cabletest1_z1_c7",
+      "name": "Cable Test1 Z1 C7",
+      "on_yes": "cabletest1_z1_c8",
+      "on_no": "cabletest1_z1_c6",
+      "question": "\n\n      Wire Off - Proving \n\n      Correctly labelled / beaded and colour correlation ; \n      Correlate to print?"
+    },
+    {
+      "id": "cabletest1_z1_c8",
+      "name": "Cable Test1 Z1 C8",
+      "on_yes": "cabletest1_z1_c9",
+      "on_no": "cabletest1_z1_c7",
+      "question": "\n\n      Wire Off - Proving \n\n      Compare and contrast; \n      e.g. some CBTC boxes are generic setup / wiring from factory?"
+    },
+    {
+      "id": "cabletest1_z1_c9",
+      "name": "Cable Test1 Z1 C9",
+      "on_yes": "cabletest1_z1_c10",
+      "on_no": "cabletest1_z1_c8",
+      "question": "\n\n      Wire Off - Proving \n\n      Build Evidence; \n\n      i.e. A loose terminal / screw all other terminals populated, \n      are covers on other terminals?"
+    },
+    {
+      "id": "cabletest1_z1_c10",
+      "name": "Cable Test1 Z1 C10",
+      "on_yes": "cabletest1_a1",
+      "on_no": "cabletest1_z1_c9",
+      "question": "\n\n      Wire Off - Proving \n\n      2nd Competent Person; \n\n      Inspect re-termination, \n      will carry out a full independent Post wire count?"
+    },
+    {
+      "id": "cableverification1_a1",
+      "name": "Cable Verification1 A1",
+      "on_yes": "cableverification1_a2",
+      "on_no": "cabletest1_a1",
+      "question": "\n\n      Do a Cable Verification Test?"
+    },
+    {
+      "id": "cableverification1_a2",
+      "name": "Cable Verification1 A2",
+      "on_yes": "cableverification1_a3",
+      "on_no": "cableverification1_a1",
+      "question": "\n\n      The cable should be fully disconnected from all power supply?"
+    },
+    {
+      "id": "cableverification1_a3",
+      "name": "Cable Verification1 A3",
+      "on_yes": "cableverification1_b1",
+      "on_no": "cableverification1_a2",
+      "question": "\n\n      Cable Test Form F0684 required to record data?"
+    },
+    {
+      "id": "cableverification1_b1",
+      "name": "Cable Verification1 B1",
+      "on_yes": "cableverification1_b2",
+      "on_no": "cableverification1_a3",
+      "question": "\n\n      Record Cable identity?"
+    },
+    {
+      "id": "cableverification1_b2",
+      "name": "Cable Verification1 B2",
+      "on_yes": "cableverification1_b3",
+      "on_no": "cableverification1_b1",
+      "question": "\n\n      Record cable manufacturer and Drum Number?"
+    },
+    {
+      "id": "cableverification1_b3",
+      "name": "Cable Verification1 B3",
+      "on_yes": "cableverification1_b4",
+      "on_no": "cableverification1_b2",
+      "question": "\n\n      Record cable ‘from and to’ location?"
+    },
+    {
+      "id": "cableverification1_b4",
+      "name": "Cable Verification1 B4",
+      "on_yes": "cableverification1_b5",
+      "on_no": "cableverification1_b3",
+      "question": "\n\n      Record Reason for cable test?"
+    },
+    {
+      "id": "cableverification1_b5",
+      "name": "Cable Verification1 B5",
+      "on_yes": "cableverification1_b6",
+      "on_no": "cableverification1_b4",
+      "question": "\n\n      Record cable length, \n      No. of joints, \n      No. of cores \n      and cable size \n\n      (e.g 19 core / 75 mm)?"
+    },
+    {
+      "id": "cableverification1_b6",
+      "name": "Cable Verification1 B6",
+      "on_yes": "cableverification1_c1",
+      "on_no": "cableverification1_b5",
+      "question": "\n\n      Record weather conditions?"
+    },
+    {
+      "id": "cableverification1_c1",
+      "name": "Cable Verification1 C1",
+      "on_yes": "cableverification1_c2",
+      "on_no": "cableverification1_b6",
+      "question": "\n\n      Test Assistant will be at another location; (e.g.  a kiosk)?"
+    },
+    {
+      "id": "cableverification1_c2",
+      "name": "Cable Verification1 C2",
+      "on_yes": "cableverification1_c3",
+      "on_no": "cableverification1_c1",
+      "question": "\n\n      Mobile/Radio comms required between tester and Test Assistant?"
+    },
+    {
+      "id": "cableverification1_c3",
+      "name": "Cable Verification1 C3",
+      "on_yes": "cableverification1_d1",
+      "on_no": "cableverification1_c2",
+      "question": "\n\n      Identify correct meter: \n\n      AVO, \n      Multimeter, \n      Megger (Insulation Resistance Tester), \n      Optical)/Time Domain Reflectometer (TDR) \n\n      for the cable test tTester ask?"
+    },
+    {
+      "id": "cableverification1_d1",
+      "name": "Cable Verification1 D1",
+      "on_yes": "cableverification1_d2",
+      "on_no": "cableverification1_c3",
+      "question": "\n\n      Record AVO multimeter/Megger TDR type, serial No. and calibration?"
+    },
+    {
+      "id": "cableverification1_d2",
+      "name": "Cable Verification1 D2",
+      "on_yes": "cableverification1_e1",
+      "on_no": "cableverification1_d1",
+      "question": "\n\n      Record meter Test Voltage setting (e.g. 250V)?"
+    },
+    {
+      "id": "cableverification1_e1",
+      "name": "Cable Verification1 E1",
+      "on_yes": "cableverification1_e2",
+      "on_no": "cableverification1_d2",
+      "question": "\n\n      Test the Meter and confirm its working?"
+    },
+    {
+      "id": "cableverification1_e2",
+      "name": "Cable Verification1 E2",
+      "on_yes": "cableverification1_e3",
+      "on_no": "cableverification1_e1",
+      "question": "\n\n      Confirms meter test leads is plugged in correct posstion?"
+    },
+    {
+      "id": "cableverification1_e3",
+      "name": "Cable Verification1 E3",
+      "on_yes": "cableverification1_e4",
+      "on_no": "cableverification1_e2",
+      "question": "\n\n      Confirm meter is in the correct settings?"
+    },
+    {
+      "id": "cableverification1_e4",
+      "name": "Cable Verification1 E4",
+      "on_yes": "cableverification1_f1",
+      "on_no": "cableverification1_e3",
+      "question": "\n\n      Test meter leads for continuity (Bell test)?"
+    },
+    {
+      "id": "cableverification1_f1",
+      "name": "Cable Verification1 F1",
+      "on_yes": "cableverification1_f2",
+      "on_no": "cableverification1_e4",
+      "question": "\n\n      Record loop straps Serial Number?"
+    },
+    {
+      "id": "cableverification1_f2",
+      "name": "Cable Verification1 F2",
+      "on_yes": "cableverification1_f3",
+      "on_no": "cableverification1_f1",
+      "question": "\n\n      Continuity bell test loop strap?"
+    },
+    {
+      "id": "cableverification1_f3",
+      "name": "Cable Verification1 F3",
+      "on_yes": "cableverification1_g1",
+      "on_no": "cableverification1_f2",
+      "question": "\n\n      Adjust blue AVO meter to Zero meter?"
+    },
+    {
+      "id": "cableverification1_g1",
+      "name": "Cable Verification1 G1",
+      "on_yes": "cableverification1_g2",
+      "on_no": "cableverification1_f3",
+      "question": "\n\n      Write the equation down?"
+    },
+    {
+      "id": "cableverification1_g2",
+      "name": "Cable Verification1 G2",
+      "on_yes": "cableverification1_g3",
+      "on_no": "cableverification1_g1",
+      "question": "\n\n      Core Equation \n\n      C = Core and L = Loop Resistance  \n\n\n      L1 = C1 +C3 \n      L2 = C1+C2 \n      L3=C2+C3?"
+    },
+    {
+      "id": "cableverification1_g3",
+      "name": "Cable Verification1 G3",
+      "on_yes": "cableverification1_g4",
+      "on_no": "cableverification1_g2",
+      "question": "\n\n      Core Equation \n\n      (L1+L2-L3)/2 = Loop Resistance (reference test core)?"
+    },
+    {
+      "id": "cableverification1_g4",
+      "name": "Cable Verification1 G4",
+      "on_yes": "cableverification1_h1",
+      "on_no": "cableverification1_g3",
+      "question": "\n\n      The Loop Resistance (reference test core)results \n      will be used to minus it from each core resistance tested?"
+    },
+    {
+      "id": "cableverification1_h1",
+      "name": "Cable Verification1 H1",
+      "on_yes": "cableverification1_h2",
+      "on_no": "cableverification1_g4",
+      "question": "\n\n      If reference core 1 , 2 , or 3 is faulty. Then use core 17 , 18 and 19 instead?"
+    },
+    {
+      "id": "cableverification1_h2",
+      "name": "Cable Verification1 H2",
+      "on_yes": "cableverification1_h3",
+      "on_no": "cableverification1_h1",
+      "question": "\n\n      Tester put meter on C1 and C3?"
+    },
+    {
+      "id": "cableverification1_h3",
+      "name": "Cable Verification1 H3",
+      "on_yes": "cableverification1_h4",
+      "on_no": "cableverification1_h2",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c3?"
+    },
+    {
+      "id": "cableverification1_h4",
+      "name": "Cable Verification1 H4",
+      "on_yes": "cableverification1_h5",
+      "on_no": "cableverification1_h3",
+      "question": "\n\n      Record results (e.g. L1 =  4.3 Ohms)?"
+    },
+    {
+      "id": "cableverification1_h5",
+      "name": "Cable Verification1 H5",
+      "on_yes": "cableverification1_h6",
+      "on_no": "cableverification1_h4",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c3?"
+    },
+    {
+      "id": "cableverification1_h6",
+      "name": "Cable Verification1 H6",
+      "on_yes": "cableverification1_h7",
+      "on_no": "cableverification1_h5",
+      "question": "\n\n      Tester remove meter from C1 and C3?"
+    },
+    {
+      "id": "cableverification1_h7",
+      "name": "Cable Verification1 H7",
+      "on_yes": "cableverification1_h8",
+      "on_no": "cableverification1_h6",
+      "question": "\n\n      Tester put meter on C1 and C2?"
+    },
+    {
+      "id": "cableverification1_h8",
+      "name": "Cable Verification1 H8",
+      "on_yes": "cableverification1_h9",
+      "on_no": "cableverification1_h7",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c2?"
+    },
+    {
+      "id": "cableverification1_h9",
+      "name": "Cable Verification1 H9",
+      "on_yes": "cableverification1_h10",
+      "on_no": "cableverification1_h8",
+      "question": "\n\n      Record results (e.g. L2 =  3.6 Ohms)?"
+    },
+    {
+      "id": "cableverification1_h10",
+      "name": "Cable Verification1 H10",
+      "on_yes": "cableverification1_h11",
+      "on_no": "cableverification1_h9",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c2?"
+    },
+    {
+      "id": "cableverification1_h11",
+      "name": "Cable Verification1 H11",
+      "on_yes": "cableverification1_h12",
+      "on_no": "cableverification1_h10",
+      "question": "\n\n      Tester remove meter from C1 and C2?"
+    },
+    {
+      "id": "cableverification1_h12",
+      "name": "Cable Verification1 H12",
+      "on_yes": "cableverification1_h13",
+      "on_no": "cableverification1_h11",
+      "question": "\n\n      Tester put meter on C2 and C3?"
+    },
+    {
+      "id": "cableverification1_h13",
+      "name": "Cable Verification1 H13",
+      "on_yes": "cableverification1_h14",
+      "on_no": "cableverification1_h12",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c2 and c3?"
+    },
+    {
+      "id": "cableverification1_h14",
+      "name": "Cable Verification1 H14",
+      "on_yes": "cableverification1_h15",
+      "on_no": "cableverification1_h13",
+      "question": "\n\n      Record results (e.g. L3 =  5.1 Ohms)?"
+    },
+    {
+      "id": "cableverification1_h15",
+      "name": "Cable Verification1 H15",
+      "on_yes": "cableverification1_h16",
+      "on_no": "cableverification1_h14",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c2 and c3?"
+    },
+    {
+      "id": "cableverification1_h16",
+      "name": "Cable Verification1 H16",
+      "on_yes": "cableverification1_i1",
+      "on_no": "cableverification1_h15",
+      "question": "\n\n      Tester remove meter from C2 and C3?"
+    },
+    {
+      "id": "cableverification1_i1",
+      "name": "Cable Verification1 I1",
+      "on_yes": "cableverification1_i2",
+      "on_no": "cableverification1_h16",
+      "question": "\n\n      Using test results ((L1+L2) - L3) / 2 = calculate Loop resistance \n\n\n      ((4.3 + 3.6) - 5.1) / 2 = 1.4 Ohms?"
+    },
+    {
+      "id": "cableverification1_i2",
+      "name": "Cable Verification1 I2",
+      "on_yes": "cableverification1_j1",
+      "on_no": "cableverification1_i1",
+      "question": "\n\n      Now start again from C1 to C2 \n      and deduct the loop resistance (e.g. 1.4 Ohms) from each test result?"
+    },
+    {
+      "id": "cableverification1_j1",
+      "name": "Cable Verification1 j1",
+      "on_yes": "cableverification1_j2",
+      "on_no": "cableverification1_i2",
+      "question": "\n\n      Tester put meter on C1 and C2?"
+    },
+    {
+      "id": "cableverification1_j2",
+      "name": "Cable Verification1 j2",
+      "on_yes": "cableverification1_j3",
+      "on_no": "cableverification1_j1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c2?"
+    },
+    {
+      "id": "cableverification1_j3",
+      "name": "Cable Verification1 j3",
+      "on_yes": "cableverification1_j4",
+      "on_no": "cableverification1_j2",
+      "question": "\n\n      Record results (e.g. LC2 =  (4.3 Ohms - 1.4 Ohms) = 2.9 Ohms)?"
+    },
+    {
+      "id": "cableverification1_j4",
+      "name": "Cable Verification1 j4",
+      "on_yes": "cableverification1_j5",
+      "on_no": "cableverification1_j3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c2?"
+    },
+    {
+      "id": "cableverification1_j5",
+      "name": "Cable Verification1 j5",
+      "on_yes": "cableverification1_k1",
+      "on_no": "cableverification1_j4",
+      "question": "\n\n      Tester remove meter from C1 and C2?"
+    },
+    {
+      "id": "cableverification1_k1",
+      "name": "Cable Verification1 K1",
+      "on_yes": "cableverification1_k2",
+      "on_no": "cableverification1_j5",
+      "question": "\n\n      Tester put meter on C1 and C3?"
+    },
+    {
+      "id": "cableverification1_k2",
+      "name": "Cable Verification1 K2",
+      "on_yes": "cableverification1_k3",
+      "on_no": "cableverification1_k1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c3?"
+    },
+    {
+      "id": "cableverification1_k3",
+      "name": "Cable Verification1 K3",
+      "on_yes": "cableverification1_k4",
+      "on_no": "cableverification1_k2",
+      "question": "\n\n      Record results (e.g. LC3 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_k4",
+      "name": "Cable Verification1 K4",
+      "on_yes": "cableverification1_k5",
+      "on_no": "cableverification1_k3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c3?"
+    },
+    {
+      "id": "cableverification1_k5",
+      "name": "Cable Verification1 K5",
+      "on_yes": "cableverification1_l1",
+      "on_no": "cableverification1_k4",
+      "question": "\n\n      Tester remove meter from C1 and C3?"
+    },
+    {
+      "id": "cableverification1_l1",
+      "name": "Cable Verification1 L1",
+      "on_yes": "cableverification1_l2",
+      "on_no": "cableverification1_k5",
+      "question": "\n\n      Tester put meter on C1 and C4?"
+    },
+    {
+      "id": "cableverification1_l2",
+      "name": "Cable Verification1 L2",
+      "on_yes": "cableverification1_l3",
+      "on_no": "cableverification1_l1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c4?"
+    },
+    {
+      "id": "cableverification1_l3",
+      "name": "Cable Verification1 L3",
+      "on_yes": "cableverification1_l4",
+      "on_no": "cableverification1_l2",
+      "question": "\n\n      Record results (e.g. LC4 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_l4",
+      "name": "Cable Verification1 L4",
+      "on_yes": "cableverification1_l5",
+      "on_no": "cableverification1_l3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c4?"
+    },
+    {
+      "id": "cableverification1_l5",
+      "name": "Cable Verification1 L5",
+      "on_yes": "cableverification1_m1",
+      "on_no": "cableverification1_l4",
+      "question": "\n\n      Tester remove meter from C1 and C4?"
+    },
+    {
+      "id": "cableverification1_m1",
+      "name": "Cable Verification1 M1",
+      "on_yes": "cableverification1_m2",
+      "on_no": "cableverification1_l5",
+      "question": "\n\n      Tester put meter on C1 and C5?"
+    },
+    {
+      "id": "cableverification1_m2",
+      "name": "Cable Verification1 M2",
+      "on_yes": "cableverification1_m3",
+      "on_no": "cableverification1_m1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_m3",
+      "name": "Cable Verification1 M3",
+      "on_yes": "cableverification1_m4",
+      "on_no": "cableverification1_m2",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_m4",
+      "name": "Cable Verification1 M4",
+      "on_yes": "cableverification1_m5",
+      "on_no": "cableverification1_m3",
+      "question": "\n\n      Repeat Core 5 test?"
+    },
+    {
+      "id": "cableverification1_m5",
+      "name": "Cable Verification1 M5",
+      "on_yes": "cableverification1_m6",
+      "on_no": "cableverification1_m4",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_m6",
+      "name": "Cable Verification1 M6",
+      "on_yes": "cableverification1_m7",
+      "on_no": "cableverification1_m5",
+      "question": "\n\n      Tester remove meter from C1 and C5?"
+    },
+    {
+      "id": "cableverification1_m7",
+      "name": "Cable Verification1 M7",
+      "on_yes": "cableverification1_m8",
+      "on_no": "cableverification1_m6",
+      "question": "\n\n      Tester re-apply meter on C1 and C5?"
+    },
+    {
+      "id": "cableverification1_m8",
+      "name": "Cable Verification1 M8",
+      "on_yes": "cableverification1_m9",
+      "on_no": "cableverification1_m7",
+      "question": "\n\n      Tester ask Test Assistant to re-apply strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_m9",
+      "name": "Cable Verification1 M9",
+      "on_yes": "cableverification1_m10",
+      "on_no": "cableverification1_m8",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_m10",
+      "name": "Cable Verification1 M10",
+      "on_yes": "cableverification1_m11",
+      "on_no": "cableverification1_m9",
+      "question": "\n\n      Core 5 has been marked for further testing to find cause of fault. \n      Continue to next loop test?"
+    },
+    {
+      "id": "cableverification1_m11",
+      "name": "Cable Verification1 M11",
+      "on_yes": "cableverification1_m12",
+      "on_no": "cableverification1_m10",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_m12",
+      "name": "Cable Verification1 M12",
+      "on_yes": "cableverification1_n1",
+      "on_no": "cableverification1_m11",
+      "question": "\n\n      Tester remove meter from C1 and C5?"
+    },
+    {
+      "id": "cableverification1_n1",
+      "name": "Cable Verification1 N1",
+      "on_yes": "cableverification1_n2",
+      "on_no": "cableverification1_m12",
+      "question": "\n\n      Tester put meter on C1 and C6?"
+    },
+    {
+      "id": "cableverification1_n2",
+      "name": "Cable Verification1 N2",
+      "on_yes": "cableverification1_n3",
+      "on_no": "cableverification1_n1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_n3",
+      "name": "Cable Verification1 N3",
+      "on_yes": "cableverification1_n4",
+      "on_no": "cableverification1_n2",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_n4",
+      "name": "Cable Verification1 N4",
+      "on_yes": "cableverification1_n5",
+      "on_no": "cableverification1_n3",
+      "question": "\n\n      Repeat Core 6 test?"
+    },
+    {
+      "id": "cableverification1_n5",
+      "name": "Cable Verification1 N5",
+      "on_yes": "cableverification1_n6",
+      "on_no": "cableverification1_n4",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_n6",
+      "name": "Cable Verification1 N6",
+      "on_yes": "cableverification1_n7",
+      "on_no": "cableverification1_n5",
+      "question": "\n\n      Tester remove meter from C1 and C6?"
+    },
+    {
+      "id": "cableverification1_n7",
+      "name": "Cable Verification1 N7",
+      "on_yes": "cableverification1_n8",
+      "on_no": "cableverification1_n6",
+      "question": "\n\n      Tester re-apply meter on C1 and C6?"
+    },
+    {
+      "id": "cableverification1_n8",
+      "name": "Cable Verification1 N8",
+      "on_yes": "cableverification1_n9",
+      "on_no": "cableverification1_n7",
+      "question": "\n\n      Tester ask Test Assistant to re-apply strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_n9",
+      "name": "Cable Verification1 N9",
+      "on_yes": "cableverification1_n10",
+      "on_no": "cableverification1_n8",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_n10",
+      "name": "Cable Verification1 N10",
+      "on_yes": "cableverification1_n11",
+      "on_no": "cableverification1_n9",
+      "question": "\n\n      Core 6 has been marked for further testing to find cause of fault. \n      Continue to next loop test?"
+    },
+    {
+      "id": "cableverification1_n11",
+      "name": "Cable Verification1 N11",
+      "on_yes": "cableverification1_n12",
+      "on_no": "cableverification1_n10",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_n12",
+      "name": "Cable Verification1 N12",
+      "on_yes": "cableverification1_o1",
+      "on_no": "cableverification1_n11",
+      "question": "\n\n      Tester remove meter from C1 and C6?"
+    },
+    {
+      "id": "cableverification1_o1",
+      "name": "Cable Verification1 O1",
+      "on_yes": "cableverification1_o2",
+      "on_no": "cableverification1_n12",
+      "question": "\n\n      Tester put meter on C1 and C7?"
+    },
+    {
+      "id": "cableverification1_o2",
+      "name": "Cable Verification1 O2",
+      "on_yes": "cableverification1_o3",
+      "on_no": "cableverification1_o1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_o3",
+      "name": "Cable Verification1 O3",
+      "on_yes": "cableverification1_o4",
+      "on_no": "cableverification1_o2",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 7)?"
+    },
+    {
+      "id": "cableverification1_o4",
+      "name": "Cable Verification1 O4",
+      "on_yes": "cableverification1_o5",
+      "on_no": "cableverification1_o3",
+      "question": "\n\n      Repeat Core 7 test?"
+    },
+    {
+      "id": "cableverification1_o5",
+      "name": "Cable Verification1 O5",
+      "on_yes": "cableverification1_o6",
+      "on_no": "cableverification1_o4",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_o6",
+      "name": "Cable Verification1 O6",
+      "on_yes": "cableverification1_o7",
+      "on_no": "cableverification1_o5",
+      "question": "\n\n      Tester remove meter from C1 and C7?"
+    },
+    {
+      "id": "cableverification1_o7",
+      "name": "Cable Verification1 O7",
+      "on_yes": "cableverification1_o8",
+      "on_no": "cableverification1_o6",
+      "question": "\n\n      Tester re-apply meter on C1 and C7?"
+    },
+    {
+      "id": "cableverification1_o8",
+      "name": "Cable Verification1 O8",
+      "on_yes": "cableverification1_o9",
+      "on_no": "cableverification1_o7",
+      "question": "\n\n      Tester ask Test Assistant to re-apply strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_o9",
+      "name": "Cable Verification1 O9",
+      "on_yes": "cableverification1_o10",
+      "on_no": "cableverification1_o8",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 7)?"
+    },
+    {
+      "id": "cableverification1_o10",
+      "name": "Cable Verification1 O10",
+      "on_yes": "cableverification1_o11",
+      "on_no": "cableverification1_o9",
+      "question": "\n\n      Core 7 has been marked for further testing to find cause of fault. \n      Continue to next loop test?"
+    },
+    {
+      "id": "cableverification1_o11",
+      "name": "Cable Verification1 O11",
+      "on_yes": "cableverification1_o12",
+      "on_no": "cableverification1_o10",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_o12",
+      "name": "Cable Verification1 O12",
+      "on_yes": "cableverification1_p1",
+      "on_no": "cableverification1_o11",
+      "question": "\n\n      Tester remove meter from C1 and C7?"
+    },
+    {
+      "id": "cableverification1_p1",
+      "name": "Cable Verification1 P1",
+      "on_yes": "cableverification1_p2",
+      "on_no": "cableverification1_o12",
+      "question": "\n\n      Tester put meter on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_p2",
+      "name": "Cable Verification1 P2",
+      "on_yes": "cableverification1_p3",
+      "on_no": "cableverification1_p1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c8?"
+    },
+    {
+      "id": "cableverification1_p3",
+      "name": "Cable Verification1 P3",
+      "on_yes": "cableverification1_p4",
+      "on_no": "cableverification1_p2",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 8)?"
+    },
+    {
+      "id": "cableverification1_p4",
+      "name": "Cable Verification1 P4",
+      "on_yes": "cableverification1_p5",
+      "on_no": "cableverification1_p3",
+      "question": "\n\n      Repeat Core 8 test?"
+    },
+    {
+      "id": "cableverification1_p5",
+      "name": "Cable Verification1 P5",
+      "on_yes": "cableverification1_p6",
+      "on_no": "cableverification1_p4",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c8?"
+    },
+    {
+      "id": "cableverification1_p6",
+      "name": "Cable Verification1 P6",
+      "on_yes": "cableverification1_p7",
+      "on_no": "cableverification1_p5",
+      "question": "\n\n      Tester remove meter from C1 and C8?"
+    },
+    {
+      "id": "cableverification1_p7",
+      "name": "Cable Verification1 P7",
+      "on_yes": "cableverification1_p8",
+      "on_no": "cableverification1_p6",
+      "question": "\n\n      Tester re-apply meter on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_p8",
+      "name": "Cable Verification1 P8",
+      "on_yes": "cableverification1_p9",
+      "on_no": "cableverification1_p7",
+      "question": "\n\n      Tester ask Test Assistant to re-apply strap on c1 and c8?"
+    },
+    {
+      "id": "cableverification1_p9",
+      "name": "Cable Verification1 P9",
+      "on_yes": "cableverification1_p10",
+      "on_no": "cableverification1_p8",
+      "question": "\n\n      Record results is zero - fault found (Question Mark on Core 8)?"
+    },
+    {
+      "id": "cableverification1_p10",
+      "name": "Cable Verification1 P10",
+      "on_yes": "cableverification1_p11",
+      "on_no": "cableverification1_p9",
+      "question": "\n\n      Core 8 has been marked for further testing to find cause of fault. \n      Continue to next loop test?"
+    },
+    {
+      "id": "cableverification1_p11",
+      "name": "Cable Verification1 P11",
+      "on_yes": "cableverification1_p12",
+      "on_no": "cableverification1_p10",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c8?"
+    },
+    {
+      "id": "cableverification1_p12",
+      "name": "Cable Verification1 P12",
+      "on_yes": "cableverification1_q1",
+      "on_no": "cableverification1_p11",
+      "question": "\n\n      Tester remove meter from C1 and C8?"
+    },
+    {
+      "id": "cableverification1_q1",
+      "name": "Cable Verification1 Q1",
+      "on_yes": "cableverification1_q2",
+      "on_no": "cableverification1_p12",
+      "question": "\n\n      Tester put meter on C1 and C9?"
+    },
+    {
+      "id": "cableverification1_q2",
+      "name": "Cable Verification1 Q2",
+      "on_yes": "cableverification1_q3",
+      "on_no": "cableverification1_q1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c9?"
+    },
+    {
+      "id": "cableverification1_q3",
+      "name": "Cable Verification1 Q3",
+      "on_yes": "cableverification1_q4",
+      "on_no": "cableverification1_q2",
+      "question": "\n\n      Record results (e.g. LC9 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_q4",
+      "name": "Cable Verification1 Q4",
+      "on_yes": "cableverification1_q5",
+      "on_no": "cableverification1_q3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c9?"
+    },
+    {
+      "id": "cableverification1_q5",
+      "name": "Cable Verification1 Q5",
+      "on_yes": "cableverification1_r1",
+      "on_no": "cableverification1_q4",
+      "question": "\n\n      Tester remove meter from C1 and C9?"
+    },
+    {
+      "id": "cableverification1_r1",
+      "name": "Cable Verification1 R1",
+      "on_yes": "cableverification1_r2",
+      "on_no": "cableverification1_p5",
+      "question": "\n\n      Tester put meter on C1 and C10?"
+    },
+    {
+      "id": "cableverification1_r2",
+      "name": "Cable Verification1 R2",
+      "on_yes": "cableverification1_r3",
+      "on_no": "cableverification1_r1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c10?"
+    },
+    {
+      "id": "cableverification1_r3",
+      "name": "Cable Verification1 R3",
+      "on_yes": "cableverification1_r4",
+      "on_no": "cableverification1_r2",
+      "question": "\n\n      Record results (e.g. LC10 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_r4",
+      "name": "Cable Verification1 R4",
+      "on_yes": "cableverification1_r5",
+      "on_no": "cableverification1_r3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c10?"
+    },
+    {
+      "id": "cableverification1_r5",
+      "name": "Cable Verification1 R5",
+      "on_yes": "cableverification1_s1",
+      "on_no": "cableverification1_r4",
+      "question": "\n\n      Tester remove meter from C1 and C10?"
+    },
+    {
+      "id": "cableverification1_s1",
+      "name": "Cable Verification1 S1",
+      "on_yes": "cableverification1_s2",
+      "on_no": "cableverification1_q5",
+      "question": "\n\n      Tester put meter on C1 and C11?"
+    },
+    {
+      "id": "cableverification1_s2",
+      "name": "Cable Verification1 S2",
+      "on_yes": "cableverification1_s3",
+      "on_no": "cableverification1_s1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c11?"
+    },
+    {
+      "id": "cableverification1_s3",
+      "name": "Cable Verification1 S3",
+      "on_yes": "cableverification1_s4",
+      "on_no": "cableverification1_s2",
+      "question": "\n\n      Record results (e.g. LC11 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_s4",
+      "name": "Cable Verification1 S4",
+      "on_yes": "cableverification1_s5",
+      "on_no": "cableverification1_s3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c11?"
+    },
+    {
+      "id": "cableverification1_s5",
+      "name": "Cable Verification1 S5",
+      "on_yes": "cableverification1_t1",
+      "on_no": "cableverification1_s4",
+      "question": "\n\n      Tester remove meter from C1 and C11?"
+    },
+    {
+      "id": "cableverification1_t1",
+      "name": "Cable Verification1 T1",
+      "on_yes": "cableverification1_t2",
+      "on_no": "cableverification1_s5",
+      "question": "\n\n      Tester put meter on C1 and C12?"
+    },
+    {
+      "id": "cableverification1_t2",
+      "name": "Cable Verification1 T2",
+      "on_yes": "cableverification1_t3",
+      "on_no": "cableverification1_t1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c12?"
+    },
+    {
+      "id": "cableverification1_t3",
+      "name": "Cable Verification1 T3",
+      "on_yes": "cableverification1_t4",
+      "on_no": "cableverification1_t2",
+      "question": "\n\n      Record results (e.g. LC12 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_t4",
+      "name": "Cable Verification1 T4",
+      "on_yes": "cableverification1_t5",
+      "on_no": "cableverification1_t3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c12?"
+    },
+    {
+      "id": "cableverification1_t5",
+      "name": "Cable Verification1 T5",
+      "on_yes": "cableverification1_u1",
+      "on_no": "cableverification1_t4",
+      "question": "\n\n      Tester remove meter from C1 and C12?"
+    },
+    {
+      "id": "cableverification1_u1",
+      "name": "Cable Verification1 U1",
+      "on_yes": "cableverification1_u2",
+      "on_no": "cableverification1_t5",
+      "question": "\n\n      Tester put meter on C1 and C13?"
+    },
+    {
+      "id": "cableverification1_u2",
+      "name": "Cable Verification1 U2",
+      "on_yes": "cableverification1_u3",
+      "on_no": "cableverification1_u1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c13?"
+    },
+    {
+      "id": "cableverification1_u3",
+      "name": "Cable Verification1 U3",
+      "on_yes": "cableverification1_u4",
+      "on_no": "cableverification1_u2",
+      "question": "\n\n      Record results (e.g. LC13 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_u4",
+      "name": "Cable Verification1 U4",
+      "on_yes": "cableverification1_u5",
+      "on_no": "cableverification1_u3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c13?"
+    },
+    {
+      "id": "cableverification1_u5",
+      "name": "Cable Verification1 U5",
+      "on_yes": "cableverification1_v1",
+      "on_no": "cableverification1_u4",
+      "question": "\n\n      Tester remove meter from C1 and C13?"
+    },
+    {
+      "id": "cableverification1_v1",
+      "name": "Cable Verification1 V1",
+      "on_yes": "cableverification1_v2",
+      "on_no": "cableverification1_u5",
+      "question": "\n\n      Tester put meter on C1 and C14?"
+    },
+    {
+      "id": "cableverification1_v2",
+      "name": "Cable Verification1 V2",
+      "on_yes": "cableverification1_v3",
+      "on_no": "cableverification1_v1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c14?"
+    },
+    {
+      "id": "cableverification1_v3",
+      "name": "Cable Verification1 V3",
+      "on_yes": "cableverification1_v4",
+      "on_no": "cableverification1_v2",
+      "question": "\n\n      Record results (e.g. LC14 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_v4",
+      "name": "Cable Verification1 V4",
+      "on_yes": "cableverification1_v5",
+      "on_no": "cableverification1_v3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c14?"
+    },
+    {
+      "id": "cableverification1_v5",
+      "name": "Cable Verification1 V5",
+      "on_yes": "cableverification1_w1",
+      "on_no": "cableverification1_v4",
+      "question": "\n\n      Tester remove meter from C1 and C14?"
+    },
+    {
+      "id": "cableverification1_w1",
+      "name": "Cable Verification1 W1",
+      "on_yes": "cableverification1_w2",
+      "on_no": "cableverification1_v5",
+      "question": "\n\n      Tester put meter on C1 and C15?"
+    },
+    {
+      "id": "cableverification1_w2",
+      "name": "Cable Verification1 W2",
+      "on_yes": "cableverification1_w3",
+      "on_no": "cableverification1_w1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c15?"
+    },
+    {
+      "id": "cableverification1_w3",
+      "name": "Cable Verification1 W3",
+      "on_yes": "cableverification1_w4",
+      "on_no": "cableverification1_w2",
+      "question": "\n\n      Record results (e.g. LC15 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_w4",
+      "name": "Cable Verification1 W4",
+      "on_yes": "cableverification1_w5",
+      "on_no": "cableverification1_w3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c15?"
+    },
+    {
+      "id": "cableverification1_w5",
+      "name": "Cable Verification1 W5",
+      "on_yes": "cableverification1_x1",
+      "on_no": "cableverification1_w4",
+      "question": "\n\n      Tester remove meter from C1 and C15?"
+    },
+    {
+      "id": "cableverification1_x1",
+      "name": "Cable Verification1 X1",
+      "on_yes": "cableverification1_x2",
+      "on_no": "cableverification1_w5",
+      "question": "\n\n      Tester put meter on C1 and C16?"
+    },
+    {
+      "id": "cableverification1_x2",
+      "name": "Cable Verification1 X2",
+      "on_yes": "cableverification1_x3",
+      "on_no": "cableverification1_x1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c16?"
+    },
+    {
+      "id": "cableverification1_x3",
+      "name": "Cable Verification1 X3",
+      "on_yes": "cableverification1_x4",
+      "on_no": "cableverification1_x2",
+      "question": "\n\n      Record results (e.g. LC16 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_x4",
+      "name": "Cable Verification1 X4",
+      "on_yes": "cableverification1_x5",
+      "on_no": "cableverification1_x3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c16?"
+    },
+    {
+      "id": "cableverification1_x5",
+      "name": "Cable Verification1 X5",
+      "on_yes": "cableverification1_y1",
+      "on_no": "cableverification1_x4",
+      "question": "\n\n      Tester remove meter from C1 and C16?"
+    },
+    {
+      "id": "cableverification1_y1",
+      "name": "Cable Verification1 Y1",
+      "on_yes": "cableverification1_y2",
+      "on_no": "cableverification1_x5",
+      "question": "\n\n      Tester put meter on C1 and C17?"
+    },
+    {
+      "id": "cableverification1_y2",
+      "name": "Cable Verification1 Y2",
+      "on_yes": "cableverification1_y3",
+      "on_no": "cableverification1_y1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c17?"
+    },
+    {
+      "id": "cableverification1_y3",
+      "name": "Cable Verification1 Y3",
+      "on_yes": "cableverification1_y4",
+      "on_no": "cableverification1_y2",
+      "question": "\n\n      Record results (e.g. LC17 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_y4",
+      "name": "Cable Verification1 Y4",
+      "on_yes": "cableverification1_y5",
+      "on_no": "cableverification1_y3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c17?"
+    },
+    {
+      "id": "cableverification1_y5",
+      "name": "Cable Verification1 Y5",
+      "on_yes": "cableverification1_z1_a1",
+      "on_no": "cableverification1_y4",
+      "question": "\n\n      Tester remove meter from C1 and C17?"
+    },
+    {
+      "id": "cableverification1_z1_a1",
+      "name": "Cable Verification1 Z1 A1",
+      "on_yes": "cableverification1_z1_a2",
+      "on_no": "cableverification1_y5",
+      "question": "\n\n      Tester put meter on C1 and C18?"
+    },
+    {
+      "id": "cableverification1_z1_a2",
+      "name": "Cable Verification1 Z1 A2",
+      "on_yes": "cableverification1_z1_a3",
+      "on_no": "cableverification1_z1_a1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c18?"
+    },
+    {
+      "id": "cableverification1_z1_a3",
+      "name": "Cable Verification1 Z1 A3",
+      "on_yes": "cableverification1_z1_a4",
+      "on_no": "cableverification1_z1_a2",
+      "question": "\n\n      Record results (e.g. LC18 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_z1_a4",
+      "name": "Cable Verification1 Z1 A4",
+      "on_yes": "cableverification1_z1_a5",
+      "on_no": "cableverification1_z1_a3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c18?"
+    },
+    {
+      "id": "cableverification1_z1_a5",
+      "name": "Cable Verification1 Z1 A5",
+      "on_yes": "cableverification1_z1_b1",
+      "on_no": "cableverification1_z1_a4",
+      "question": "\n\n      Tester remove meter from C1 and C18?"
+    },
+    {
+      "id": "cableverification1_z1_b1",
+      "name": "Cable Verification1 Z1 B1",
+      "on_yes": "cableverification1_z1_b2",
+      "on_no": "cableverification1_z1_a5",
+      "question": "\n\n      Tester put meter on C1 and C19?"
+    },
+    {
+      "id": "cableverification1_z1_b2",
+      "name": "Cable Verification1 Z1 B2",
+      "on_yes": "cableverification1_z1_b3",
+      "on_no": "cableverification1_z1_b1",
+      "question": "\n\n      Tester ask Test Assistant to put strap on c1 and c19?"
+    },
+    {
+      "id": "cableverification1_z1_b3",
+      "name": "Cable Verification1 Z1 B3",
+      "on_yes": "cableverification1_z1_b4",
+      "on_no": "cableverification1_z1_b2",
+      "question": "\n\n      Record results (e.g. LC19 =  (3.6 Ohms - 1.4 Ohms) = 2.2 Ohms)?"
+    },
+    {
+      "id": "cableverification1_z1_b4",
+      "name": "Cable Verification1 Z1 B4",
+      "on_yes": "cableverification1_z1_b5",
+      "on_no": "cableverification1_z1_b3",
+      "question": "\n\n      Tester ask Test Assistant to remove strap on c1 and c19?"
+    },
+    {
+      "id": "cableverification1_z1_b5",
+      "name": "Cable Verification1 Z1 B5",
+      "on_yes": "cableverification1_z1_c1",
+      "on_no": "cableverification1_z1_b4",
+      "question": "\n\n      Tester remove meter from C1 and C19?"
+    },
+    {
+      "id": "cableverification1_z1_c1",
+      "name": "Cable Verification1 Z1 C1",
+      "on_yes": "cableverification1_z1_d1",
+      "on_no": "cableverification1_z1_b5",
+      "question": "\n\n      Cores 5 , 6 , 7 , 8  have been question marked. \n\n      These cores will have to be re-tested to confirm failure \n      and reveal cause of fault?"
+    },
+    {
+      "id": "cableverification1_z1_d1",
+      "name": "Cable Verification1 Z1 D1",
+      "on_yes": "cableverification1_z1_d2",
+      "on_no": "cableverification1_z1_c1",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester put meter on C1 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_d2",
+      "name": "Cable Verification1 Z1 D2",
+      "on_yes": "cableverification1_z1_d3",
+      "on_no": "cableverification1_z1_d1",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to put strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_d3",
+      "name": "Cable Verification1 Z1 D3",
+      "on_yes": "cableverification1_z1_d4",
+      "on_no": "cableverification1_z1_d2",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_z1_d4",
+      "name": "Cable Verification1 Z1 D4",
+      "on_yes": "cableverification1_z1_d5",
+      "on_no": "cableverification1_z1_d3",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Repeat Core 5 test?"
+    },
+    {
+      "id": "cableverification1_z1_d5",
+      "name": "Cable Verification1 Z1 D5",
+      "on_yes": "cableverification1_z1_d6",
+      "on_no": "cableverification1_z1_d4",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_d6",
+      "name": "Cable Verification1 Z1 D6",
+      "on_yes": "cableverification1_z1_d7",
+      "on_no": "cableverification1_z1_d5",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester remove meter from C1 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_d7",
+      "name": "Cable Verification1 Z1 D7",
+      "on_yes": "cableverification1_z1_d8",
+      "on_no": "cableverification1_z1_d6",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester re-apply meter on C1 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_d8",
+      "name": "Cable Verification1 Z1 D8",
+      "on_yes": "cableverification1_z1_d9",
+      "on_no": "cableverification1_z1_d7",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to re-apply strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_d9",
+      "name": "Cable Verification1 Z1 D9",
+      "on_yes": "cableverification1_z1_d10",
+      "on_no": "cableverification1_z1_d8",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_z1_d10",
+      "name": "Cable Verification1 Z1 D10",
+      "on_yes": "cableverification1_z1_d11",
+      "on_no": "cableverification1_z1_d9",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c1 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_d11",
+      "name": "Cable Verification1 Z1 D11",
+      "on_yes": "cableverification1_z1_d12",
+      "on_no": "cableverification1_z1_d10",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester remove meter from C1 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_d12",
+      "name": "Cable Verification1 Z1 D12",
+      "on_yes": "cableverification1_z1_d13",
+      "on_no": "cableverification1_z1_d11",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester put meter on C5 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_d13",
+      "name": "Cable Verification1 Z1 D13",
+      "on_yes": "cableverification1_z1_d14",
+      "on_no": "cableverification1_z1_d12",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to put strap on c5 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_d14",
+      "name": "Cable Verification1 Z1 D14",
+      "on_yes": "cableverification1_z1_d15",
+      "on_no": "cableverification1_z1_d13",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_z1_d15",
+      "name": "Cable Verification1 Z1 D15",
+      "on_yes": "cableverification1_z1_d16",
+      "on_no": "cableverification1_z1_d14",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c5 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_d16",
+      "name": "Cable Verification1 Z1 D16",
+      "on_yes": "cableverification1_z1_d17",
+      "on_no": "cableverification1_z1_d15",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester remove meter from C5 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_d17",
+      "name": "Cable Verification1 Z1 D17",
+      "on_yes": "cableverification1_z1_d18",
+      "on_no": "cableverification_z1_d16",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester put meter on C5 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_d18",
+      "name": "Cable Verification1 Z1 D18",
+      "on_yes": "cableverification1_z1_d19",
+      "on_no": "cableverification1_z1_d17",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to put strap on c5 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_d19",
+      "name": "Cable Verification1 Z1 D19",
+      "on_yes": "cableverification1_z1_d20",
+      "on_no": "cableverification1_z1_d18",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_z1_d20",
+      "name": "Cable Verification1 Z1 D20",
+      "on_yes": "cableverification1_z1_d21",
+      "on_no": "cableverification1_z1_d19",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c5 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_d21",
+      "name": "Cable Verification1 Z1 D21",
+      "on_yes": "cableverification1_z1_d22",
+      "on_no": "cableverification1_z1_d20",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester remove meter from C5 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_d22",
+      "name": "Cable Verification1 Z1 D22",
+      "on_yes": "cableverification1_z1_d23",
+      "on_no": "cableverification1_z1_d21",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester put meter on C5 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_d23",
+      "name": "Cable Verification1 Z1 D23",
+      "on_yes": "cableverification1_z1_d24",
+      "on_no": "cableverification1_z1_d22",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to put strap on c5 and c8?"
+    },
+    {
+      "id": "cableverification1_z1_d24",
+      "name": "Cable Verification1 Z1 D24",
+      "on_yes": "cableverification1_z1_d25",
+      "on_no": "cableverification1_z1_d23",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 5)?"
+    },
+    {
+      "id": "cableverification1_z1_d25",
+      "name": "Cable Verification1 Z1 D25",
+      "on_yes": "cableverification1_z1_d26",
+      "on_no": "cableverification1_z1_d24",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c5 and c8?"
+    },
+    {
+      "id": "cableverification1_z1_d26",
+      "name": "Cable Verification1 Z1 D26",
+      "on_yes": "cableverification1_z1_d27",
+      "on_no": "cableverification1_z1_d25",
+      "question": "\n\n      Core 5 fault identification test: \n\n      Tester remove meter from C5 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_d27",
+      "name": "Cable Verification1 Z1 D27",
+      "on_yes": "cableverification1_z1_e1",
+      "on_no": "cableverification1_z1_d26",
+      "question": "\n\n      Core 5 fault identification test: \n\n      If results is zero - \n\n      Then it confirms Core 5 is dis-connected)?"
+    },
+    {
+      "id": "cableverification1_z1_e1",
+      "name": "Cable Verification1 Z1 E1",
+      "on_yes": "cableverification1_z1_e2",
+      "on_no": "cableverification1_z1_d27",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester put meter on C1 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_e2",
+      "name": "Cable Verification1 Z1 E2",
+      "on_yes": "cableverification1_z1_e3",
+      "on_no": "cableverification1_z1_e1",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to put strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_e3",
+      "name": "Cable Verification1 Z1 E3",
+      "on_yes": "cableverification1_z1_e4",
+      "on_no": "cableverification1_z1_e2",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_z1_e4",
+      "name": "Cable Verification1 Z1 E4",
+      "on_yes": "cableverification1_z1_e5",
+      "on_no": "cableverification1_z1_e3",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Repeat Core 6 test?"
+    },
+    {
+      "id": "cableverification1_z1_e5",
+      "name": "Cable Verification1 Z1 E5",
+      "on_yes": "cableverification1_z1_e6",
+      "on_no": "cableverification1_z1_e4",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_e6",
+      "name": "Cable Verification1 Z1 E6",
+      "on_yes": "cableverification1_z1_e7",
+      "on_no": "cableverification1_z1_e5",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester remove meter from C1 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_e7",
+      "name": "Cable Verification1 Z1 E7",
+      "on_yes": "cableverification1_z1_e8",
+      "on_no": "cableverification1_z1_e6",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester re-apply meter on C1 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_e8",
+      "name": "Cable Verification1 Z1 E8",
+      "on_yes": "cableverification1_z1_e9",
+      "on_no": "cableverification1_z1_e7",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to re-apply strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_e9",
+      "name": "Cable Verification1 Z1 E9",
+      "on_yes": "cableverification1_z1_e10",
+      "on_no": "cableverification1_z1_e8",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_z1_e10",
+      "name": "Cable Verification1 Z1 E10",
+      "on_yes": "cableverification1_z1_e11",
+      "on_no": "cableverification1_z1_e9",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c1 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_e11",
+      "name": "Cable Verification1 Z1 E11",
+      "on_yes": "cableverification1_z1_e12",
+      "on_no": "cableverification1_z1_e10",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester remove meter from C1 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_e12",
+      "name": "Cable Verification1 Z1 E12",
+      "on_yes": "cableverification1_z1_e13",
+      "on_no": "cableverification1_z1_e11",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester put meter on C6 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_e13",
+      "name": "Cable Verification1 Z1 E13",
+      "on_yes": "cableverification1_z1_e14",
+      "on_no": "cableverification1_z1_e12",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to put strap on c6 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_e14",
+      "name": "Cable Verification1 Z1 E14",
+      "on_yes": "cableverification1_z1_e15",
+      "on_no": "cableverification1_z1_e13",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_z1_e15",
+      "name": "Cable Verification1 Z1 E15",
+      "on_yes": "cableverification1_z1_e16",
+      "on_no": "cableverification1_z1_e14",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c6 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_e16",
+      "name": "Cable Verification1 Z1 E16",
+      "on_yes": "cableverification1_z1_e17",
+      "on_no": "cableverification1_z1_e15",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester remove meter from C6 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_e17",
+      "name": "Cable Verification1 Z1 E17",
+      "on_yes": "cableverification1_z1_e18",
+      "on_no": "cableverification_z1_e16",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester put meter on C6 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_e18",
+      "name": "Cable Verification1 Z1 E18",
+      "on_yes": "cableverification1_z1_e19",
+      "on_no": "cableverification1_z1_e17",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to put strap on c6 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_e19",
+      "name": "Cable Verification1 Z1 E19",
+      "on_yes": "cableverification1_z1_e20",
+      "on_no": "cableverification1_z1_e18",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_z1_e20",
+      "name": "Cable Verification1 Z1 E20",
+      "on_yes": "cableverification1_z1_e21",
+      "on_no": "cableverification1_z1_e19",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c6 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_e21",
+      "name": "Cable Verification1 Z1 E21",
+      "on_yes": "cableverification1_z1_e22",
+      "on_no": "cableverification1_z1_e20",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester remove meter from C6 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_e22",
+      "name": "Cable Verification1 Z1 E22",
+      "on_yes": "cableverification1_z1_e23",
+      "on_no": "cableverification1_z1_e21",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester put meter on C6 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_e23",
+      "name": "Cable Verification1 Z1 E23",
+      "on_yes": "cableverification1_z1_e24",
+      "on_no": "cableverification1_z1_e22",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to put strap on c6 and c8?"
+    },
+    {
+      "id": "cableverification1_z1_e24",
+      "name": "Cable Verification1 Z1 E24",
+      "on_yes": "cableverification1_z1_e25",
+      "on_no": "cableverification1_z1_e23",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 6)?"
+    },
+    {
+      "id": "cableverification1_z1_e25",
+      "name": "Cable Verification1 Z1 E25",
+      "on_yes": "cableverification1_z1_e26",
+      "on_no": "cableverification1_z1_e24",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c6 and c8?"
+    },
+    {
+      "id": "cableverification1_z1_e26",
+      "name": "Cable Verification1 Z1 E26",
+      "on_yes": "cableverification1_z1_e27",
+      "on_no": "cableverification1_z1_e25",
+      "question": "\n\n      Core 6 fault identification test: \n\n      Tester remove meter from C6 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_e27",
+      "name": "Cable Verification1 Z1 E27",
+      "on_yes": "cableverification1_z1_f1",
+      "on_no": "cableverification1_z1_e26",
+      "question": "\n\n      Core 6 fault identification test: \n\n      If results is zero - \n\n      Then it confirms Core 6 is dis-connected)?"
+    },
+    {
+      "id": "cableverification1_z1_f1",
+      "name": "Cable Verification1 Z1 F1",
+      "on_yes": "cableverification1_z1_f2",
+      "on_no": "cableverification1_z1_e27",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester put meter on C1 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_f2",
+      "name": "Cable Verification1 Z1 F2",
+      "on_yes": "cableverification1_z1_f3",
+      "on_no": "cableverification1_z1_f1",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to put strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_f3",
+      "name": "Cable Verification1 Z1 F3",
+      "on_yes": "cableverification1_z1_f4",
+      "on_no": "cableverification1_z1_f2",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 7)?"
+    },
+    {
+      "id": "cableverification1_z1_f4",
+      "name": "Cable Verification1 Z1 F4",
+      "on_yes": "cableverification1_z1_f5",
+      "on_no": "cableverification1_z1_f3",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Repeat Core 7 test?"
+    },
+    {
+      "id": "cableverification1_z1_f5",
+      "name": "Cable Verification1 Z1 F5",
+      "on_yes": "cableverification1_z1_f6",
+      "on_no": "cableverification1_z1_f4",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_f6",
+      "name": "Cable Verification1 Z1 F6",
+      "on_yes": "cableverification1_z1_f7",
+      "on_no": "cableverification1_z1_f5",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester remove meter from C1 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_f7",
+      "name": "Cable Verification1 Z1 F7",
+      "on_yes": "cableverification1_z1_f8",
+      "on_no": "cableverification1_z1_f6",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester re-apply meter on C1 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_f8",
+      "name": "Cable Verification1 Z1 F8",
+      "on_yes": "cableverification1_z1_f9",
+      "on_no": "cableverification1_z1_f7",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to re-apply strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_f9",
+      "name": "Cable Verification1 Z1 F9",
+      "on_yes": "cableverification1_z1_f10",
+      "on_no": "cableverification1_z1_f8",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 7)?"
+    },
+    {
+      "id": "cableverification1_z1_f10",
+      "name": "Cable Verification1 Z1 F10",
+      "on_yes": "cableverification1_z1_f11",
+      "on_no": "cableverification1_z1_f9",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c1 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_f11",
+      "name": "Cable Verification1 Z1 F11",
+      "on_yes": "cableverification1_z1_f12",
+      "on_no": "cableverification1_z1_f10",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester remove meter from C1 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_f12",
+      "name": "Cable Verification1 Z1 F12",
+      "on_yes": "cableverification1_z1_f13",
+      "on_no": "cableverification1_z1_f11",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester put meter on C7 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_f13",
+      "name": "Cable Verification1 Z1 F13",
+      "on_yes": "cableverification1_z1_f14",
+      "on_no": "cableverification1_z1_f12",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to put strap on c7 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_f14",
+      "name": "Cable Verification1 Z1 F14",
+      "on_yes": "cableverification1_z1_f15",
+      "on_no": "cableverification1_z1_f13",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 7)?"
+    },
+    {
+      "id": "cableverification1_z1_f15",
+      "name": "Cable Verification1 Z1 F15",
+      "on_yes": "cableverification1_z1_f16",
+      "on_no": "cableverification1_z1_f14",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c7 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_f16",
+      "name": "Cable Verification1 Z1 F16",
+      "on_yes": "cableverification1_z1_f17",
+      "on_no": "cableverification1_z1_f15",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester remove meter from C7 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_f17",
+      "name": "Cable Verification1 Z1 F17",
+      "on_yes": "cableverification1_z1_f18",
+      "on_no": "cableverification_z1_d16",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester put meter on C7 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_f18",
+      "name": "Cable Verification1 Z1 F18",
+      "on_yes": "cableverification1_z1_f19",
+      "on_no": "cableverification1_z1_f17",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to put strap on c7 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_f19",
+      "name": "Cable Verification1 Z1 F19",
+      "on_yes": "cableverification1_z1_f20",
+      "on_no": "cableverification1_z1_f18",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 7)?"
+    },
+    {
+      "id": "cableverification1_z1_f20",
+      "name": "Cable Verification1 Z1 F20",
+      "on_yes": "cableverification1_z1_f21",
+      "on_no": "cableverification1_z1_f19",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c7 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_f21",
+      "name": "Cable Verification1 Z1 F21",
+      "on_yes": "cableverification1_z1_f22",
+      "on_no": "cableverification1_z1_f20",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester remove meter from C7 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_f22",
+      "name": "Cable Verification1 Z1 F22",
+      "on_yes": "cableverification1_z1_f23",
+      "on_no": "cableverification1_z1_f21",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester put meter on C7 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_f23",
+      "name": "Cable Verification1 Z1 F23",
+      "on_yes": "cableverification1_z1_f24",
+      "on_no": "cableverification1_z1_f22",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to put strap on c7 and c8?"
+    },
+    {
+      "id": "cableverification1_z1_f24",
+      "name": "Cable Verification1 Z1 F24",
+      "on_yes": "cableverification1_z1_f25",
+      "on_no": "cableverification1_z1_f23",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Confirm results is 2.2 Ohms continuity - fault found: \n\n      SWAP on Core 7 to Core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_f25",
+      "name": "Cable Verification1 Z1 F25",
+      "on_yes": "cableverification1_z1_f26",
+      "on_no": "cableverification1_z1_f24",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c7 and c8?"
+    },
+    {
+      "id": "cableverification1_z1_f26",
+      "name": "Cable Verification1 Z1 F26",
+      "on_yes": "cableverification1_z1_f27",
+      "on_no": "cableverification1_z1_f25",
+      "question": "\n\n      Core 7 fault identification test: \n\n      Tester remove meter from C7 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_f27",
+      "name": "Cable Verification1 Z1 F27",
+      "on_yes": "cableverification1_z1_g1",
+      "on_no": "cableverification1_z1_f26",
+      "question": "\n\n      Core 7 fault identification test: \n\n      The results shows continuity between C7 and C8- \n\n      Then it confirms Core 7 has a SWAP with core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_g1",
+      "name": "Cable Verification1 Z1 G1",
+      "on_yes": "cableverification1_z1_g2",
+      "on_no": "cableverification1_z1_f27",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester put meter on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g2",
+      "name": "Cable Verification1 Z1 G2",
+      "on_yes": "cableverification1_z1_g3",
+      "on_no": "cableverification1_z1_g1",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to put strap on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g3",
+      "name": "Cable Verification1 Z1 G3",
+      "on_yes": "cableverification1_z1_g4",
+      "on_no": "cableverification1_z1_g2",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_g4",
+      "name": "Cable Verification1 Z1 G4",
+      "on_yes": "cableverification1_z1_g5",
+      "on_no": "cableverification1_z1_g3",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Repeat Core 8 test?"
+    },
+    {
+      "id": "cableverification1_z1_g5",
+      "name": "Cable Verification1 Z1 G5",
+      "on_yes": "cableverification1_z1_g6",
+      "on_no": "cableverification1_z1_g4",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to remove strap on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g6",
+      "name": "Cable Verification1 Z1 G6",
+      "on_yes": "cableverification1_z1_g7",
+      "on_no": "cableverification1_z1_g5",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester remove meter from C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g7",
+      "name": "Cable Verification1 Z1 G7",
+      "on_yes": "cableverification1_z1_g8",
+      "on_no": "cableverification1_z1_g6",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester re-apply meter on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g8",
+      "name": "Cable Verification1 Z1 G8",
+      "on_yes": "cableverification1_z1_g9",
+      "on_no": "cableverification1_z1_g7",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to re-apply strap on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g9",
+      "name": "Cable Verification1 Z1 G9",
+      "on_yes": "cableverification1_z1_g10",
+      "on_no": "cableverification1_z1_g8",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_g10",
+      "name": "Cable Verification1 Z1 G10",
+      "on_yes": "cableverification1_z1_g11",
+      "on_no": "cableverification1_z1_g9",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to remove strap on C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g11",
+      "name": "Cable Verification1 Z1 G11",
+      "on_yes": "cableverification1_z1_g12",
+      "on_no": "cableverification1_z1_g10",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester remove meter from C1 and C8?"
+    },
+    {
+      "id": "cableverification1_z1_g12",
+      "name": "Cable Verification1 Z1 G12",
+      "on_yes": "cableverification1_z1_g13",
+      "on_no": "cableverification1_z1_g11",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester put meter on C8 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_g13",
+      "name": "Cable Verification1 Z1 G13",
+      "on_yes": "cableverification1_z1_g14",
+      "on_no": "cableverification1_z1_g12",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to put strap on c8 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_g14",
+      "name": "Cable Verification1 Z1 G14",
+      "on_yes": "cableverification1_z1_g15",
+      "on_no": "cableverification1_z1_g13",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_g15",
+      "name": "Cable Verification1 Z1 G15",
+      "on_yes": "cableverification1_z1_g16",
+      "on_no": "cableverification1_z1_g14",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c8 and c5?"
+    },
+    {
+      "id": "cableverification1_z1_g16",
+      "name": "Cable Verification1 Z1 G16",
+      "on_yes": "cableverification1_z1_g17",
+      "on_no": "cableverification1_z1_g15",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester remove meter from C8 and C5?"
+    },
+    {
+      "id": "cableverification1_z1_g17",
+      "name": "Cable Verification1 Z1 G17",
+      "on_yes": "cableverification1_z1_g18",
+      "on_no": "cableverification_z1_d16",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester put meter on C8 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_g18",
+      "name": "Cable Verification1 Z1 G18",
+      "on_yes": "cableverification1_z1_g19",
+      "on_no": "cableverification1_z1_g17",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to put strap on c8 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_g19",
+      "name": "Cable Verification1 Z1 G19",
+      "on_yes": "cableverification1_z1_g20",
+      "on_no": "cableverification1_z1_g18",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Confirm results is zero - fault found (Question Mark on Core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_g20",
+      "name": "Cable Verification1 Z1 G20",
+      "on_yes": "cableverification1_z1_g21",
+      "on_no": "cableverification1_z1_g19",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c8 and c6?"
+    },
+    {
+      "id": "cableverification1_z1_g21",
+      "name": "Cable Verification1 Z1 G21",
+      "on_yes": "cableverification1_z1_g22",
+      "on_no": "cableverification1_z1_g20",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester remove meter from C8 and C6?"
+    },
+    {
+      "id": "cableverification1_z1_g22",
+      "name": "Cable Verification1 Z1 G22",
+      "on_yes": "cableverification1_z1_g23",
+      "on_no": "cableverification1_z1_g21",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester put meter on C8 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_g23",
+      "name": "Cable Verification1 Z1 G23",
+      "on_yes": "cableverification1_z1_g24",
+      "on_no": "cableverification1_z1_g22",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to put strap on c8 and c?"
+    },
+    {
+      "id": "cableverification1_z1_g24",
+      "name": "Cable Verification1 Z1 G24",
+      "on_yes": "cableverification1_z1_g25",
+      "on_no": "cableverification1_z1_g23",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Confirm results is 2.2 Ohms continuity - fault found: \n\n      SWAP on Core 8 to Core 7)?"
+    },
+    {
+      "id": "cableverification1_z1_g25",
+      "name": "Cable Verification1 Z1 G25",
+      "on_yes": "cableverification1_z1_g26",
+      "on_no": "cableverification1_z1_g24",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester ask Test Assistant to remove strap on c8 and c7?"
+    },
+    {
+      "id": "cableverification1_z1_g26",
+      "name": "Cable Verification1 Z1 G26",
+      "on_yes": "cableverification1_z1_g27",
+      "on_no": "cableverification1_z1_g25",
+      "question": "\n\n      Core 8 fault identification test: \n\n      Tester remove meter from C8 and C7?"
+    },
+    {
+      "id": "cableverification1_z1_g27",
+      "name": "Cable Verification1 Z1 G27",
+      "on_yes": "cableverification1_z1_h1",
+      "on_no": "cableverification1_z1_g26",
+      "question": "\n\n      Core 8 fault identification test: \n\n      The results shows continuity between C8 and C7- \n\n      Then it confirms Core 8 has a SWAP with core 8)?"
+    },
+    {
+      "id": "cableverification1_z1_h1",
+      "name": "Cable Verification1 Z1 H1",
+      "on_yes": "cableverification1_z1_i1",
+      "on_no": "cableverification1_z1_g27",
+      "question": "\n\n      So results is Core 5 and 6 are dis-connected, Core 7 and 8 and Core 8 to 7 are swapped?"
+    },
+    {
+      "id": "cableverification1_z1_i1",
+      "name": "Cable Verification1 Z1 I1",
+      "on_yes": "cableverification1_z1_j1",
+      "on_no": "cableverification1_z1_h1",
+      "question": "\n\n      Test local earth using Multimeter MΩ (Ohms) range?"
+    },
+    {
+      "id": "cableverification1_z1_j1",
+      "name": "Cable Verification1 Z1 J1",
+      "on_yes": "cableverification1_z1_j2",
+      "on_no": "cableverification1_z1_i1",
+      "question": "\n\n      Local Earth test: \n\n      Tester put meter on C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j2",
+      "name": "Cable Verification1 Z1 J2",
+      "on_yes": "cableverification1_z1_j3",
+      "on_no": "cableverification1_z1_j1",
+      "question": "\n\n      Local Earth test: \n\n      Tester ask Test Assistant to put strap on C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j3",
+      "name": "Cable Verification1 Z1 J3",
+      "on_yes": "cableverification1_z1_j4",
+      "on_no": "cableverification1_z1_j2",
+      "question": "\n\n      Local Earth test: \n\n      if results is zero - fault found , Escalate. \n\n      Should have continuity and ohms value below loop resistance?"
+    },
+    {
+      "id": "cableverification1_z1_j4",
+      "name": "Cable Verification1 Z1 J4",
+      "on_yes": "cableverification1_z1_j5",
+      "on_no": "cableverification1_z1_j3",
+      "question": "\n\n      Local Earth test: \n\n      Repeat Earth test?"
+    },
+    {
+      "id": "cableverification1_z1_j5",
+      "name": "Cable Verification1 Z1 J5",
+      "on_yes": "cableverification1_z1_j6",
+      "on_no": "cableverification1_z1_j4",
+      "question": "\n\n      Local Earth test: \n\n      Tester ask Test Assistant to remove strap on C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j6",
+      "name": "Cable Verification1 Z1 J6",
+      "on_yes": "cableverification1_z1_j7",
+      "on_no": "cableverification1_z1_j5",
+      "question": "\n\n      Local Earth test: \n\n      Tester remove meter from C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j7",
+      "name": "Cable Verification1 Z1 J7",
+      "on_yes": "cableverification1_z1_j8",
+      "on_no": "cableverification1_z1_j6",
+      "question": "\n\n      Local Earth test: \n\n      Tester re-apply meter on C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j8",
+      "name": "Cable Verification1 Z1 J8",
+      "on_yes": "cableverification1_z1_j9",
+      "on_no": "cableverification1_z1_j7",
+      "question": "\n\n      Local Earth test: \n\n      Tester ask Test Assistant to re-apply strap on C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j9",
+      "name": "Cable Verification1 Z1 J9",
+      "on_yes": "cableverification1_z1_j10",
+      "on_no": "cableverification1_z1_j8",
+      "question": "\n\n      Local Earth test: \n\n      if results is zero - fault found , Escalation will be required. \n\n      Should have contiunity and ohms value below loop resistance \n      (e.g. earth resistance = 1.2 ohms, so its below loop resistance 2.2 ohms)?"
+    },
+    {
+      "id": "cableverification1_z1_j10",
+      "name": "Cable Verification1 Z1 J10",
+      "on_yes": "cableverification1_z1_j11",
+      "on_no": "cableverification1_z1_j9",
+      "question": "\n\n      Local Earth test: \n\n      Tester ask Test Assistant to remove strap on C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j11",
+      "name": "Cable Verification1 Z1 J11",
+      "on_yes": "cableverification1_z1_j12",
+      "on_no": "cableverification1_z1_j10",
+      "question": "\n\n      Local Earth test: \n\n      Tester remove meter from C1 and Earth?"
+    },
+    {
+      "id": "cableverification1_z1_j12",
+      "name": "Cable Verification1 Z1 J12",
+      "on_yes": "cableverification1_z1_j13",
+      "on_no": "cableverification1_z1_j11",
+      "question": "\n\n      Local Earth test: \n\n      If the earth test failed and is escalated, \n\n      re-check earth with another meter (AVO may not give true results) \n\n      is or with a Insulation Resistance tester (MEGGER)?"
+    },
+    {
+      "id": "cableverification1_z1_j13",
+      "name": "Cable Verification1 Z1 J13",
+      "on_yes": "cableverification1_z1_j14",
+      "on_no": "cableverification1_z1_j12",
+      "question": "\n\n      Local Earth test: \n\n      The DSM may recommend a supplementary earth is wired in, \n\n      clipped and clamped in position and prints altered, \n\n      additional earth stakes may be implemented to the ground?"
+    },
+    {
+      "id": "cableverification1_z1_j14",
+      "name": "Cable Verification1 Z1 J14",
+      "on_yes": "cableverification1_z1_k1",
+      "on_no": "cableverification1_z1_j13",
+      "question": "\n\n      Local Earth test: \n\n       After any Irregular Adjustment: \n\n      re-check earth with with a Insulation Resistance tester (MEGGER)?"
+    },
+    {
+      "id": "cableverification1_z1_k1",
+      "name": "Cable Verification1 Z1 K1",
+      "on_yes": "cableverification1_z1_k2",
+      "on_no": "cableverification1_z1_j14",
+      "question": "\n\n      Next test requires a Insulation Resistance Tester aka MEGGER and a Spider (Bunch / Wig) wire test kit?"
+    },
+    {
+      "id": "cableverification1_z1_k2",
+      "name": "Cable Verification1 Z1 K2",
+      "on_yes": "cableverification1_z1_k3",
+      "on_no": "cableverification1_z1_k1",
+      "question": "\n\n      The test will check individual cores to all cores \n      to see if any core is connected to something (short/earth/partial)?"
+    },
+    {
+      "id": "cableverification1_z1_k3",
+      "name": "Cable Verification1 Z1 K3",
+      "on_yes": "cableverification1_z1_k4",
+      "on_no": "cableverification1_z1_k2",
+      "question": "\n\n      Use a Multimeter to continuity (Bell) test the Spider (Bunch / Wig) wires, \n      ensure all individual legs are ok?"
+    },
+    {
+      "id": "cableverification1_z1_k4",
+      "name": "Cable Verification1 Z1 K4",
+      "on_yes": "cableverification1_z1_k5",
+      "on_no": "cableverification1_z1_k3",
+      "question": "\n\n      Attach the spider to C1 to C19 with spare legs clipped on empty terminals for safety?"
+    },
+    {
+      "id": "cableverification1_z1_k5",
+      "name": "Cable Verification1 Z1 K5",
+      "on_yes": "cableverification1_z1_k6",
+      "on_no": "cableverification1_z1_k4",
+      "question": "\n\n      Before using the Insulation Resistance Tester (MEGGER), \n\n      it will require Open Circuit test. \n\n      Set Megger to 250V (for Bx100) and press test button, \n      observe open circuit reading \n      and tone (high long tone)?"
+    },
+    {
+      "id": "cableverification1_z1_k6",
+      "name": "Cable Verification1 Z1 K6",
+      "on_yes": "cableverification1_z1_k7",
+      "on_no": "cableverification1_z1_k5",
+      "question": "\n\n      Connect the Spider (meter leg) to the Megger, so that a Short Circuit test can be done. \n      Use one of the Spider spare legs clipped on empty terminals to do test, with Megger test lead?"
+    },
+    {
+      "id": "cableverification1_z1_k7",
+      "name": "Cable Verification1 Z1 K",
+      "on_yes": "cableverification1_z1_k8",
+      "on_no": "cableverification1_z1_k6",
+      "question": "\n\n      The Megger set to 250V (for Bx100) \n      (Megger should be set at least double circuit operating voltage \n      or what is required in documentation) \n\n      and press test button, observe short circuit reading. \n      Should get a flat tone (lower short tone)?"
+    },
+    {
+      "id": "cableverification1_z1_k8",
+      "name": "Cable Verification1 Z1 K8",
+      "on_yes": "cableverification1_z1_l1",
+      "on_no": "cableverification1_z1_k7",
+      "question": "\n\n      Before using the Insulation Resistance Tester (MEGGER), \n\n      touch test leads to earth to discipate any residual voltage?"
+    },
+    {
+      "id": "cableverification1_z1_l1",
+      "name": "Cable Verification1 Z1 L1",
+      "on_yes": "cableverification1_z1_l2",
+      "on_no": "cableverification1_z1_k8",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C1 to every wire in cable (C2 to C19) using Spider (Bunch / Wig), ensure spider not on C1?"
+    },
+    {
+      "id": "cableverification1_z1_l2",
+      "name": "Cable Verification1 Z1 L2",
+      "on_yes": "cableverification1_z1_l3",
+      "on_no": "cableverification1_z1_l1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C1 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_l3",
+      "name": "Cable Verification1 Z1 L3",
+      "on_yes": "cableverification1_z1_l4",
+      "on_no": "cableverification1_z1_l2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_l4",
+      "name": "Cable Verification1 Z1 L4",
+      "on_yes": "cableverification1_z1_m1",
+      "on_no": "cableverification1_z1_l3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C1, Core 1 Megger test complete, Core 1 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_m1",
+      "name": "Cable Verification1 Z1 M1",
+      "on_yes": "cableverification1_z1_m2",
+      "on_no": "cableverification1_z1_l4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C2 to every wire in cable \n      (C1 is confirmed ok, so C3 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C2?"
+    },
+    {
+      "id": "cableverification1_z1_m2",
+      "name": "Cable Verification1 Z1 M2",
+      "on_yes": "cableverification1_z1_m3",
+      "on_no": "cableverification1_z1_m1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C2 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_m3",
+      "name": "Cable Verification1 Z1 M3",
+      "on_yes": "cableverification1_z1_m4",
+      "on_no": "cableverification1_z1_m2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_m4",
+      "name": "Cable Verification1 Z1 M4",
+      "on_yes": "cableverification1_z1_n1",
+      "on_no": "cableverification1_z1_m3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C2, Core 2 Megger test complete, Core 2 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_n1",
+      "name": "Cable Verification1 Z1 N1",
+      "on_yes": "cableverification1_z1_n2",
+      "on_no": "cableverification1_z1_m4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C3 to every wire in cable \n      (C1 and C2 is confirmed ok, so C4 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C3?"
+    },
+    {
+      "id": "cableverification1_z1_n2",
+      "name": "Cable Verification1 Z1 N2",
+      "on_yes": "cableverification1_z1_n3",
+      "on_no": "cableverification1_z1_n1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C3 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_n3",
+      "name": "Cable Verification1 Z1 N3",
+      "on_yes": "cableverification1_z1_n4",
+      "on_no": "cableverification1_z1_n2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_n4",
+      "name": "Cable Verification1 Z1 N4",
+      "on_yes": "cableverification1_z1_o1",
+      "on_no": "cableverification1_z1_n3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C3, Core 3 Megger test complete, Core 3 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_o1",
+      "name": "Cable Verification1 Z1 O1",
+      "on_yes": "cableverification1_z1_o2",
+      "on_no": "cableverification1_z1_n4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C4 to every wire in cable \n      (C1, C2 and C3 is confirmed ok, so C5 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C4?"
+    },
+    {
+      "id": "cableverification1_z1_o2",
+      "name": "Cable Verification1 Z1 O2",
+      "on_yes": "cableverification1_z1_o3",
+      "on_no": "cableverification1_z1_o1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C4 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_o3",
+      "name": "Cable Verification1 Z1 O3",
+      "on_yes": "cableverification1_z1_o4",
+      "on_no": "cableverification1_z1_o2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_o4",
+      "name": "Cable Verification1 Z1 O4",
+      "on_yes": "cableverification1_z1_p1",
+      "on_no": "cableverification1_z1_o3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C4, Core 4 Megger test complete, Core 4 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_p1",
+      "name": "Cable Verification1 Z1 P1",
+      "on_yes": "cableverification1_z1_p2",
+      "on_no": "cableverification1_z1_o4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C5 to every wire in cable \n      (C1, C2 C3 and C4 is confirmed ok, so C6 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C5?"
+    },
+    {
+      "id": "cableverification1_z1_p2",
+      "name": "Cable Verification1 Z1 P2",
+      "on_yes": "cableverification1_z1_p3",
+      "on_no": "cableverification1_z1_p1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C5 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_p3",
+      "name": "Cable Verification1 Z1 P3",
+      "on_yes": "cableverification1_z1_p4",
+      "on_no": "cableverification1_z1_p2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_p4",
+      "name": "Cable Verification1 Z1 P4",
+      "on_yes": "cableverification1_z1_q1",
+      "on_no": "cableverification1_z1_p3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C5, Core 5 Megger test complete, Core 5 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_q1",
+      "name": "Cable Verification1 Z1 Q1",
+      "on_yes": "cableverification1_z1_q2",
+      "on_no": "cableverification1_z1_p4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C6 to every wire in cable \n      (C1, C2, C3, C4 and C5 is confirmed ok, so C7 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C6?"
+    },
+    {
+      "id": "cableverification1_z1_q2",
+      "name": "Cable Verification1 Z1 Q2",
+      "on_yes": "cableverification1_z1_q3",
+      "on_no": "cableverification1_z1_q1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C6 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_q3",
+      "name": "Cable Verification1 Z1 Q3",
+      "on_yes": "cableverification1_z1_q4",
+      "on_no": "cableverification1_z1_q2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_q4",
+      "name": "Cable Verification1 Z1 Q4",
+      "on_yes": "cableverification1_z1_r1",
+      "on_no": "cableverification1_z1_q3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C6, Core 6 Megger test complete, Core 6 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_r1",
+      "name": "Cable Verification1 Z1 R1",
+      "on_yes": "cableverification1_z1_q2",
+      "on_no": "cableverification1_z1_p4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C7 to every wire in cable \n      (C1, C2, C3, C4, C5 and C6 is confirmed ok, so C8 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C7?"
+    },
+    {
+      "id": "cableverification1_z1_r2",
+      "name": "Cable Verification1 Z1 R2",
+      "on_yes": "cableverification1_z1_r3",
+      "on_no": "cableverification1_z1_r1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C7 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_r3",
+      "name": "Cable Verification1 Z1 R3",
+      "on_yes": "cableverification1_z1_r4",
+      "on_no": "cableverification1_z1_r2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_r4",
+      "name": "Cable Verification1 Z1 R4",
+      "on_yes": "cableverification1_z1_S1",
+      "on_no": "cableverification1_z1_r3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C7, Core 7 Megger test complete, Core 7 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_s1",
+      "name": "Cable Verification1 Z1 S1",
+      "on_yes": "cableverification1_z1_r2",
+      "on_no": "cableverification1_z1_p4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C8 to every wire in cable \n      (C1, C2, C3, C4, C5 C6 and C7 is confirmed ok, so C9 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C8?"
+    },
+    {
+      "id": "cableverification1_z1_s2",
+      "name": "Cable Verification1 Z1 S2",
+      "on_yes": "cableverification1_z1_s3",
+      "on_no": "cableverification1_z1_s1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C8 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_s3",
+      "name": "Cable Verification1 Z1 S3",
+      "on_yes": "cableverification1_z1_s4",
+      "on_no": "cableverification1_z1_s2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_s4",
+      "name": "Cable Verification1 Z1 S4",
+      "on_yes": "cableverification1_z1_t1",
+      "on_no": "cableverification1_z1_s3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C8, Core 8 megger test complete, Core 8 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_t1",
+      "name": "Cable Verification1 Z1 T1",
+      "on_yes": "cableverification1_z1_t2",
+      "on_no": "cableverification1_z1_s4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C9 to every wire in cable \n      (C1 - C8 is confirmed ok, so C10 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C10?"
+    },
+    {
+      "id": "cableverification1_z1_t2",
+      "name": "Cable Verification1 Z1 T2",
+      "on_yes": "cableverification1_z1_t3",
+      "on_no": "cableverification1_z1_t1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C9 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_t3",
+      "name": "Cable Verification1 Z1 T3",
+      "on_yes": "cableverification1_z1_t4",
+      "on_no": "cableverification1_z1_t2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_t4",
+      "name": "Cable Verification1 Z1 T4",
+      "on_yes": "cableverification1_z1_u1",
+      "on_no": "cableverification1_z1_t3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C9, Core 9 megger test complete, Core 9 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_u1",
+      "name": "Cable Verification1 Z1 U1",
+      "on_yes": "cableverification1_z1_u2",
+      "on_no": "cableverification1_z1_t4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C10 to every wire in cable \n      (C1 - C9 is confirmed ok, so C11 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C10?"
+    },
+    {
+      "id": "cableverification1_z1_u2",
+      "name": "Cable Verification1 Z1 U2",
+      "on_yes": "cableverification1_z1_u3",
+      "on_no": "cableverification1_z1_u1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C10 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_u3",
+      "name": "Cable Verification1 Z1 U3",
+      "on_yes": "cableverification1_z1_u4",
+      "on_no": "cableverification1_z1_u2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_u4",
+      "name": "Cable Verification1 Z1 U4",
+      "on_yes": "cableverification1_z1_v1",
+      "on_no": "cableverification1_z1_u3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C10, Core 10 megger test complete, Core 10 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_v1",
+      "name": "Cable Verification1 Z1 V1",
+      "on_yes": "cableverification1_z1_v2",
+      "on_no": "cableverification1_z1_u4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C11 to every wire in cable \n      (C1 - C10 is confirmed ok, so C12 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C11?"
+    },
+    {
+      "id": "cableverification1_z1_v2",
+      "name": "Cable Verification1 Z1 V2",
+      "on_yes": "cableverification1_z1_v3",
+      "on_no": "cableverification1_z1_v1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C11 to all wires in cable is ok?"
+    },
+    {
+      "id": "cableverification1_z1_v3",
+      "name": "Cable Verification1 Z1 V3",
+      "on_yes": "cableverification1_z1_v4",
+      "on_no": "cableverification1_z1_v2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_v4",
+      "name": "Cable Verification1 Z1 V4",
+      "on_yes": "cableverification1_z1_w1",
+      "on_no": "cableverification1_z1_v3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C11, Core 11 megger test complete, Core 11 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_w1",
+      "name": "Cable Verification1 Z1 W1",
+      "on_yes": "cableverification1_z1_w2",
+      "on_no": "cableverification1_z1_v4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C12 to every wire in cable \n      (C1 - C11 is confirmed ok, so C13 to C19) \n      using Spider (Bunch / Wig) \n\n      Ensure unused legs is safe and spider not on C12?"
+    },
+    {
+      "id": "cableverification1_z1_w2",
+      "name": "Cable Verification1 Z1 W2",
+      "on_yes": "cableverification1_z1_w3",
+      "on_no": "cableverification1_z1_w1",
+      "question": "\n\n      Spider Bunch test: \n\n      Record results - Core 12 failed test, there is an interconnection/short circuit \n      with another cable below (C13 to C19)?"
+    },
+    {
+      "id": "cableverification1_z1_w3",
+      "name": "Cable Verification1 Z1 W3",
+      "on_yes": "cableverification1_z1_w4",
+      "on_no": "cableverification1_z1_w2",
+      "question": "\n\n      Spider Bunch test: \n\n      C1 - C11 is confirmed ok. Core 12 has Short Circuit \n      with some other core after (C13 - C19) which need to be tested?"
+    },
+    {
+      "id": "cableverification1_z1_w4",
+      "name": "Cable Verification1 Z1 W4",
+      "on_yes": "cableverification1_z1_x1",
+      "on_no": "cableverification1_z1_w3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C12, \n      Core 12 is confirmed failing?"
+    },
+    {
+      "id": "cableverification1_z1_x1",
+      "name": "Cable Verification1 Z1 X1",
+      "on_yes": "cableverification1_z1_x2",
+      "on_no": "cableverification1_z1_w4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C13 to every wire in cable \n      (C1 - C11 is confirmed ok, C12 failed) \n      using Spider (Bunch / Wig) C14 - C19 \n\n      Ensure unused legs is safe and spider not on C13?"
+    },
+    {
+      "id": "cableverification1_z1_x2",
+      "name": "Cable Verification1 Z1 X2",
+      "on_yes": "cableverification1_z1_x3",
+      "on_no": "cableverification1_z1_x1",
+      "question": "\n\n      Spider Bunch test: \n\n      Record results - Core 13 failed test, there is an interconnection/short circuit \n      could be with C12 or with another cable below (C14 to C19)?"
+    },
+    {
+      "id": "cableverification1_z1_x3",
+      "name": "Cable Verification1 Z1 X3",
+      "on_yes": "cableverification1_z1_x4",
+      "on_no": "cableverification1_z1_x2",
+      "question": "\n\n      Spider Bunch test: \n\n      C1 - C11 is confirmed ok. Core 12 and Core 13 has Short Circuit \n      Maybe a crush with some other core (C14 - C19) which need to be tested?"
+    },
+    {
+      "id": "cableverification1_z1_x4",
+      "name": "Cable Verification1 Z1 X4",
+      "on_yes": "cableverification1_z1_y1",
+      "on_no": "cableverification1_z1_x3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C13, \n      Core 12 and 13 is confirmed failing"
+    },
+    {
+      "id": "cableverification1_z1_y1",
+      "name": "Cable Verification1 Z1 Y1",
+      "on_yes": "cableverification1_z1_y2",
+      "on_no": "cableverification1_z1_x4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C14 to every wire in cable \n      (C1 - C11 is confirmed ok, C12 and C13 failing) \n      using Spider (Bunch / Wig) on C15 - C19 \n\n      Ensure unused legs is safe and spider not on C14?"
+    },
+    {
+      "id": "cableverification1_z1_y2",
+      "name": "Cable Verification1 Z1 Y2",
+      "on_yes": "cableverification1_z1_y3",
+      "on_no": "cableverification1_z1_y1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C14 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_y3",
+      "name": "Cable Verification1 Z1 Y3",
+      "on_yes": "cableverification1_z1_y4",
+      "on_no": "cableverification1_z1_y2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_y4",
+      "name": "Cable Verification1 Z1 Y4",
+      "on_yes": "cableverification1_z1_z1_a1",
+      "on_no": "cableverification1_z1_y3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C14, Core 14 megger test complete, Core 14 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_a1",
+      "name": "Cable Verification1 Z1 Z1 A1",
+      "on_yes": "cableverification1_z1_z1_a2",
+      "on_no": "cableverification1_z1_y4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C15 to every wire in cable \n      (C1 - C11, C14 is confirmed ok, C12 and C13 failing) \n      using Spider (Bunch / Wig) on C16 - C19 \n\n      Ensure unused legs is safe and spider not on C15?"
+    },
+    {
+      "id": "cableverification1_z1_z1_a2",
+      "name": "Cable Verification1 Z1 Z1 A2",
+      "on_yes": "cableverification1_z1_z1_a3",
+      "on_no": "cableverification1_z1_z1_a1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C15 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_a3",
+      "name": "Cable Verification1 Z1 Z1 A3",
+      "on_yes": "cableverification1_z1_z1_a4",
+      "on_no": "cableverification1_z1_z1_a2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_z1_a4",
+      "name": "Cable Verification1 Z1 Z1 A4",
+      "on_yes": "cableverification1_z1_z1_b1",
+      "on_no": "cableverification1_z1_z1_a3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C15, Core 15 megger test complete, Core 15 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_b1",
+      "name": "Cable Verification1 Z1 Z1 B1",
+      "on_yes": "cableverification1_z1_z1_b2",
+      "on_no": "cableverification1_z1_z1_a4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C16 to every wire in cable \n      (C1 - C11, C14, C15 is confirmed ok, C12 and C13 failing) \n      using Spider (Bunch / Wig) on C17 - C19 \n\n      Ensure unused legs is safe and spider not on C16?"
+    },
+    {
+      "id": "cableverification1_z1_z1_b2",
+      "name": "Cable Verification1 Z1 Z1 B2",
+      "on_yes": "cableverification1_z1_z1_b3",
+      "on_no": "cableverification1_z1_z1_b1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C16 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_b3",
+      "name": "Cable Verification1 Z1 Z1 B3",
+      "on_yes": "cableverification1_z1_z1_b4",
+      "on_no": "cableverification1_z1_z1_b2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_z1_b4",
+      "name": "Cable Verification1 Z1 Z1 B4",
+      "on_yes": "cableverification1_z1_z1_c1",
+      "on_no": "cableverification1_z1_z1_b3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C16, Core 16 megger test complete, Core 16 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_c1",
+      "name": "Cable Verification1 Z1 Z1 C1",
+      "on_yes": "cableverification1_z1_z1_c2",
+      "on_no": "cableverification1_z1_z1_b4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C17 to every wire in cable \n      (C1 - C11, C14, C15, C16 is confirmed ok, C12 and C13 failing) \n      using Spider (Bunch / Wig) on C18 - C19 \n\n      Ensure unused legs is safe and spider not on C17?"
+    },
+    {
+      "id": "cableverification1_z1_z1_c2",
+      "name": "Cable Verification1 Z1 Z1 C2",
+      "on_yes": "cableverification1_z1_z1_c3",
+      "on_no": "cableverification1_z1_z1_c1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C17 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_c3",
+      "name": "Cable Verification1 Z1 Z1 C3",
+      "on_yes": "cableverification1_z1_z1_c4",
+      "on_no": "cableverification1_z1_z1_c2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_z1_c4",
+      "name": "Cable Verification1 Z1 Z1 C4",
+      "on_yes": "cableverification1_z1_z1_d1",
+      "on_no": "cableverification1_z1_z1_c3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C17, Core 17 megger test complete, Core 17 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_d1",
+      "name": "Cable Verification1 Z1 Z1 D1",
+      "on_yes": "cableverification1_z1_z1_d2",
+      "on_no": "cableverification1_z1_z1_c4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C18 to every wire in cable \n      (C1 - C11, C14, C15, C16, C17 is confirmed ok, C12 and C13 failing) \n      using Spider (Bunch / Wig) on C19 \n\n      Ensure unused legs is safe and spider not on C18?"
+    },
+    {
+      "id": "cableverification1_z1_z1_d2",
+      "name": "Cable Verification1 Z1 Z1 D2",
+      "on_yes": "cableverification1_z1_z1_d3",
+      "on_no": "cableverification1_z1_z1_d1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C18 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_d3",
+      "name": "Cable Verification1 Z1 Z1 D3",
+      "on_yes": "cableverification1_z1_z1_d4",
+      "on_no": "cableverification1_z1_z1_d2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_z1_d4",
+      "name": "Cable Verification1 Z1 Z1 D4",
+      "on_yes": "cableverification1_z1_z1_e1",
+      "on_no": "cableverification1_z1_z1_d3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C18, Core 18 megger test complete, Core 18 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_e1",
+      "name": "Cable Verification1 Z1 Z1 E1",
+      "on_yes": "cableverification1_z1_z1_e2",
+      "on_no": "cableverification1_z1_z1_d4",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester put Megger on C19 to every wire in cable \n      (C1 - C11, C14 - C18 is confirmed ok, C12 and C13 failing) \n      using Spider (Bunch / Wig) on C19 \n\n      Ensure unused legs is safe and spider not on C19?"
+    },
+    {
+      "id": "cableverification1_z1_z1_e2",
+      "name": "Cable Verification1 Z1 Z1 E2",
+      "on_yes": "cableverification1_z1_z1_e3",
+      "on_no": "cableverification1_z1_z1_e1",
+      "question": "\n\n      Spider Bunch test: \n\n      A good reading is - Open circuit reading, long high tone, means C19 is ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_e3",
+      "name": "Cable Verification1 Z1 Z1 E3",
+      "on_yes": "cableverification1_z1_z1_e4",
+      "on_no": "cableverification1_z1_z1_e2",
+      "question": "\n\n      Spider Bunch test: \n\n      if results is Short Circuit, short flat tone - fault found , Escalate. \n\n      Cable can not be used?"
+    },
+    {
+      "id": "cableverification1_z1_z1_e4",
+      "name": "Cable Verification1 Z1 Z1 E4",
+      "on_yes": "cableverification1_z1_z1_f1",
+      "on_no": "cableverification1_z1_z1_e3",
+      "question": "\n\n      Spider Bunch test: \n\n      Tester remove Megger on C19, Core 19 megger test complete, Core 19 is confirmed ok?"
+    },
+    {
+      "id": "cableverification1_z1_z1_f1",
+      "name": "Cable Verification1 Z1 Z1 F1",
+      "on_yes": "cableverification1_z1_z1_f2",
+      "on_no": "cableverification1_z1_z1_e4",
+      "question": "\n\n      To confirmed that core 12 and 13 are connected. \n\n      Use a Multimeter on ohms range and do a continuity check?"
+    },
+    {
+      "id": "cableverification1_z1_z1_f2",
+      "name": "Cable Verification1 Z1 Z1 F2",
+      "on_yes": "cableverification1_z1_z1_g1",
+      "on_no": "cableverification1_z1_z1_f1",
+      "question": "\n\n      Continuity check confirms Core 12 and Core 13 are interconnected?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g1",
+      "name": "Cable Verification1 Z1 Z1 G1",
+      "on_yes": "cableverification1_z1_z1_g2",
+      "on_no": "cableverification1_z1_z1_f2",
+      "question": "\n\n      All cores to Earth with Spider (Bunch / Wig) on C1 to C19 \n\n      using Insulation Resistance tester (Megger)?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g2",
+      "name": "Cable Verification1 Z1 Z1 G2",
+      "on_yes": "cableverification1_z1_z1_g3",
+      "on_no": "cableverification1_z1_z1_g1",
+      "question": "\n\n      All cores to Earth using Spider found a earth fault is present?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g3",
+      "name": "Cable Verification1 Z1 Z1 G3",
+      "on_yes": "cableverification1_z1_z1_g4",
+      "on_no": "cableverification1_z1_z1_g2",
+      "question": "\n\n      Tester must test all cores to Earth \n\n      removing one Spider leg at a time \n\n      until earth fault clears?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g4",
+      "name": "Cable Verification1 Z1 Z1 G4",
+      "on_yes": "cableverification1_z1_z1_g5",
+      "on_no": "cableverification1_z1_z1_g3",
+      "question": "\n\n      All cores to Earth with Spider (Bunch / Wig) on C2 to C19, \n\n      remove one spider leg at a time C2 - C19  connected, \n\n      then do Insulation Resistance test (Megger) to earth, \n\n      fault still on?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g5",
+      "name": "Cable Verification1 Z1 Z1 G5",
+      "on_yes": "cableverification1_z1_z1_g6",
+      "on_no": "cableverification1_z1_z1_g4",
+      "question": "\n\n       All cores to Earth with Spider (Bunch / Wig) on C3 to C19 \n\n       Spider leg being removed one by one and Megger tested. \n\n       Found earth and still showing Earth by giving flat reading \n\n       Fault still on?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g6",
+      "name": "Cable Verification1 Z1 Z1 G6",
+      "on_yes": "cableverification1_z1_z1_g7",
+      "on_no": "cableverification1_z1_z1_g5",
+      "question": "\n\n       All cores to Earth with Spider (Bunch / Wig) on C4 to C19 \n\n       Spider leg being removed one by one and Megger tested. \n\n       Earth fault clears when C4 removed?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g7",
+      "name": "Cable Verification1 Z1 Z1 G7",
+      "on_yes": "cableverification1_z1_z1_g8",
+      "on_no": "cableverification1_z1_z1_g6",
+      "question": "\n\n       Re-apply C4 and confirm Earth fault comes back on?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g8",
+      "name": "Cable Verification1 Z1 Z1 G8",
+      "on_yes": "cableverification1_z1_z1_g9",
+      "on_no": "cableverification1_z1_z1_g7",
+      "question": "\n\n       Remove C4 and confirm Earth fault clears, core 4 is the earth fault?"
+    },
+    {
+      "id": "cableverification1_z1_z1_g9",
+      "name": "Cable Verification1 Z1 Z1 G9",
+      "on_yes": "cableverification1_z1_z1_h1",
+      "on_no": "cableverification1_z1_z1_g8",
+      "question": "\n\n       If there was another earth fault it would of been detected  \n       by earlier inter-action test. \n       The inter-action test would of detected two earths faults?"
+    },
+    {
+      "id": "cableverification1_z1_z1_h1",
+      "name": "Cable Verification1 Z1 Z1 H1",
+      "on_yes": "cableverification1_z1_z1_h1",
+      "on_no": "cableverification1_a1",
+      "question": "\n\n      Verification testing is complete?"
+    }
+  ]
+}

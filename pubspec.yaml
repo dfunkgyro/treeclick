@@ -1,0 +1,41 @@
+name: decision_tree
+description: A Flutter decision tree application with AI enhancements
+
+publish_to: 'none'
+
+version: 2.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.6.0
+  shared_preferences: ^2.5.4
+  flutter_animate: ^4.5.2
+  provider: ^6.1.5+1
+  openai_dart: ^0.6.2
+  file_picker: ^8.0.7
+  shimmer: ^3.0.0
+  confetti: ^0.8.0
+  charts_flutter: ^0.12.0
+  flutter_dotenv: ^6.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/treeclick.json
+    - assets/glossary.json
+    - assets/fonts/
+    - assets/.env
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Bold.ttf
