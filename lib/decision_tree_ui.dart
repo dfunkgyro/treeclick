@@ -17,6 +17,12 @@ enum DisplayMode {
   immersive,
 }
 
+enum QuestionTextPosition {
+  center,
+  topLeft,
+  right,
+}
+
 class EnhancedDecisionTreeUI extends StatefulWidget {
   final ThemeData theme;
   final LayoutStyle layoutStyle;
@@ -59,6 +65,10 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
   bool _showDeepReasoning = true;
   DisplayMode _mode = DisplayMode.guided;
 
+  double _questionFontSize = 26;
+  int _questionFontWeight = 700;
+  QuestionTextPosition _questionTextPosition = QuestionTextPosition.center;
+
   final OpenAIAgent _aiAgent = OpenAIAgent();
   bool _aiLoading = false;
   String _aiInsight = '';
@@ -84,6 +94,13 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
   String _searchTag = 'any';
   bool _searchInMetadata = true;
   bool _searchInNotes = true;
+
+  final TextEditingController _aiQuestionController = TextEditingController();
+  bool _aiSidebarLoading = false;
+  String _aiSidebarAnswer = '';
+  List<_AiMatch> _aiSidebarMatches = [];
+  bool _aiScopeMetadata = true;
+  final List<_AiSidebarEntry> _aiSidebarHistory = [];
 
   late AnimationController _animationController;
   late Animation<double> _fadeIn;
@@ -116,6 +133,7 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
     _animationController.dispose();
     _searchController.dispose();
     _importController.dispose();
+    _aiQuestionController.dispose();
     super.dispose();
   }
 
@@ -368,6 +386,7 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
     final visited = engine.decisionPath.toSet().length;
     final percent = total == 0 ? 0 : (visited / total * 100).round();
     final history = engine.decisionHistory.reversed.toList();
+    final pathLabels = _resolveNodeLabels(engine, engine.decisionPath);
 
     return Container(
       color: widget.theme.colorScheme.surfaceVariant.withOpacity(0.2),
@@ -408,9 +427,9 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
                     child: Wrap(
                       spacing: 6,
                       runSpacing: 6,
-                      children: engine.decisionPath
-                          .map((node) => Chip(
-                                label: Text(node),
+                      children: pathLabels
+                          .map((label) => Chip(
+                                label: Text(label),
                                 backgroundColor: widget
                                     .theme.colorScheme.primary.withOpacity(0.12),
                               ))
@@ -571,7 +590,7 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
     }
     final intent = engine.intentsMap[targetId];
     if (intent == null) {
-      return 'Missing node "$targetId".';
+      return 'Missing next step.';
     }
     final question = intent['question']?.toString().trim();
     if (question != null && question.isNotEmpty) {
@@ -581,7 +600,77 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
     if (name != null && name.isNotEmpty) {
       return name;
     }
-    return 'Next node: $targetId';
+    return 'Next step available.';
+  }
+
+  FontWeight _fontWeightFor(int weight) {
+    switch (weight) {
+      case 100:
+        return FontWeight.w100;
+      case 200:
+        return FontWeight.w200;
+      case 300:
+        return FontWeight.w300;
+      case 400:
+        return FontWeight.w400;
+      case 500:
+        return FontWeight.w500;
+      case 600:
+        return FontWeight.w600;
+      case 700:
+        return FontWeight.w700;
+      case 800:
+        return FontWeight.w800;
+      case 900:
+        return FontWeight.w900;
+      default:
+        return FontWeight.w700;
+    }
+  }
+
+  Alignment _questionAlignment(QuestionTextPosition position) {
+    switch (position) {
+      case QuestionTextPosition.topLeft:
+        return Alignment.topLeft;
+      case QuestionTextPosition.right:
+        return Alignment.centerRight;
+      case QuestionTextPosition.center:
+      default:
+        return Alignment.center;
+    }
+  }
+
+  TextAlign _questionTextAlign(QuestionTextPosition position) {
+    switch (position) {
+      case QuestionTextPosition.topLeft:
+        return TextAlign.left;
+      case QuestionTextPosition.right:
+        return TextAlign.right;
+      case QuestionTextPosition.center:
+      default:
+        return TextAlign.center;
+    }
+  }
+
+  List<String> _resolveNodeLabels(
+    EnhancedDecisionTreeEngine engine,
+    List<String> nodeIds,
+  ) {
+    return nodeIds.map((nodeId) {
+      final intent = engine.intentsMap[nodeId];
+      if (intent == null) {
+        return 'Unknown step';
+      }
+      final question = intent['question']?.toString().trim();
+      if (question != null && question.isNotEmpty) {
+        return question;
+      }
+      final name = intent['name']?.toString().trim();
+      if (name != null && name.isNotEmpty) {
+        return name;
+      }
+      return 'Untitled step';
+    }).toList();
   }
 
   Widget _buildRightSidebar(EnhancedDecisionTreeEngine engine) {
@@ -589,6 +678,7 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
     final metadata = _readMap(intent?['metadata']);
     final context = _readMap(intent?['context']);
     final risk = _readMap(intent?['risk']);
+    final question = intent?['question']?.toString().trim() ?? '';
     final availableTags = _getAllTags(engine);
     final availableRoles = _getAllRoles(engine);
     final results = _filterIntents(engine);
@@ -602,6 +692,8 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              _buildAiAssistantPanel(engine),
+              const SizedBox(height: 16),
               Text(
                 'Search',
                 style: widget.theme.textTheme.titleMedium
@@ -627,6 +719,64 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
                 ),
                 onChanged: (value) => setState(() {
                   _searchQuery = value.trim();
+                }),
+              ),
+              const Divider(height: 24),
+              Text(
+                'Reading View',
+                style: widget.theme.textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Text size',
+                style: widget.theme.textTheme.bodySmall
+                    ?.copyWith(fontWeight: FontWeight.w600),
+              ),
+              Slider(
+                value: _questionFontSize,
+                min: 16,
+                max: 36,
+                divisions: 20,
+                label: _questionFontSize.round().toString(),
+                onChanged: (value) => setState(() {
+                  _questionFontSize = value;
+                }),
+              ),
+              DropdownButtonFormField<int>(
+                value: _questionFontWeight,
+                decoration: const InputDecoration(labelText: 'Thickness'),
+                items: const [
+                  DropdownMenuItem(value: 400, child: Text('Normal')),
+                  DropdownMenuItem(value: 500, child: Text('Medium')),
+                  DropdownMenuItem(value: 600, child: Text('Semi-bold')),
+                  DropdownMenuItem(value: 700, child: Text('Bold')),
+                  DropdownMenuItem(value: 800, child: Text('Extra bold')),
+                ],
+                onChanged: (value) => setState(() {
+                  _questionFontWeight = value ?? 700;
+                }),
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<QuestionTextPosition>(
+                value: _questionTextPosition,
+                decoration: const InputDecoration(labelText: 'Position'),
+                items: const [
+                  DropdownMenuItem(
+                    value: QuestionTextPosition.center,
+                    child: Text('Center'),
+                  ),
+                  DropdownMenuItem(
+                    value: QuestionTextPosition.topLeft,
+                    child: Text('Top left'),
+                  ),
+                  DropdownMenuItem(
+                    value: QuestionTextPosition.right,
+                    child: Text('Right'),
+                  ),
+                ],
+                onChanged: (value) => setState(() {
+                  _questionTextPosition = value ?? QuestionTextPosition.center;
                 }),
               ),
               if (_mode == DisplayMode.basic) ...[
@@ -832,7 +982,8 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
                       ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
-                _buildKeyValue('ID', engine.currentIntentId ?? 'Unknown'),
+                _buildKeyValue(
+                    'Question', question.isEmpty ? '-' : question),
                 _buildKeyValue('Domain', context['domain']?.toString() ?? '-'),
                 _buildKeyValue('Type', context['type']?.toString() ?? '-'),
                 if (_showRisk)
@@ -866,13 +1017,20 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
       separatorBuilder: (_, __) => const Divider(height: 1),
       itemBuilder: (context, index) {
         final item = results[index];
-        final id = item['id']?.toString() ?? 'unknown';
         final question = item['question']?.toString() ?? '';
+        final name = item['name']?.toString() ?? '';
+        final titleText = question.isNotEmpty
+            ? question
+            : (name.isNotEmpty ? name : 'Untitled node');
         return ListTile(
           dense: true,
-          title: Text(id, maxLines: 1, overflow: TextOverflow.ellipsis),
-          subtitle: Text(question, maxLines: 2, overflow: TextOverflow.ellipsis),
+          title: Text(titleText, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: name.isNotEmpty && question.isNotEmpty
+              ? Text(name, maxLines: 1, overflow: TextOverflow.ellipsis)
+              : null,
           onTap: () {
+            final id = item['id']?.toString() ?? '';
+            if (id.isEmpty) return;
             engine.navigateToIntent(id);
             if (_aiCache.containsKey(id)) {
               setState(() {
@@ -881,6 +1039,206 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
             }
           },
         );
+      },
+    );
+  }
+
+  Widget _buildAiAssistantPanel(EnhancedDecisionTreeEngine engine) {
+    return Card(
+      elevation: 0,
+      color: widget.theme.colorScheme.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      child: SizedBox(
+        height: 320,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'AI Assistant',
+                      style: widget.theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                  ),
+                  Icon(
+                    Icons.auto_awesome,
+                    color: widget.theme.colorScheme.primary,
+                    size: 20,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                controller: _aiQuestionController,
+                minLines: 1,
+                maxLines: 2,
+                decoration: const InputDecoration(
+                  hintText: 'Ask a question about the tree...',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      onPressed: _aiSidebarLoading || !_aiEnabled
+                          ? null
+                          : () => _askRightSidebarAI(engine),
+                      icon: _aiSidebarLoading
+                          ? const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.send),
+                      label: const Text('Ask'),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  OutlinedButton(
+                    onPressed: _aiSidebarLoading
+                        ? null
+                        : () => setState(() {
+                              _aiQuestionController.clear();
+                              _aiSidebarAnswer = '';
+                              _aiSidebarMatches = [];
+                            }),
+                    child: const Text('Clear'),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<String>(
+                value: _aiScopeMetadata ? 'full' : 'question',
+                decoration: const InputDecoration(
+                  labelText: 'Search scope',
+                ),
+                items: const [
+                  DropdownMenuItem(
+                    value: 'question',
+                    child: Text('Question only'),
+                  ),
+                  DropdownMenuItem(
+                    value: 'full',
+                    child: Text('Question + metadata'),
+                  ),
+                ],
+                onChanged: (value) => setState(() {
+                  _aiScopeMetadata = value == 'full';
+                }),
+              ),
+              const SizedBox(height: 8),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (!_aiEnabled)
+                        Text(
+                          'AI is disabled. Enable AI insights to use this.',
+                          style: widget.theme.textTheme.bodySmall,
+                        ),
+                      if (_aiSidebarAnswer.isNotEmpty) ...[
+                        Text(
+                          _aiSidebarAnswer,
+                          style: widget.theme.textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 8),
+                      ],
+                      if (_aiSidebarMatches.isNotEmpty) ...[
+                        Text(
+                          'Matches in treeclick.json (${_aiSidebarMatches.length})',
+                          style: widget.theme.textTheme.bodySmall
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: 6),
+                        ..._aiSidebarMatches.map(
+                          (match) => _buildAiMatchTile(engine, match),
+                        ),
+                      ],
+                      if (_aiSidebarHistory.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        ExpansionTile(
+                          tilePadding: EdgeInsets.zero,
+                          childrenPadding: EdgeInsets.zero,
+                          title: Text(
+                            'Recent Q&A',
+                            style: widget.theme.textTheme.bodySmall
+                                ?.copyWith(fontWeight: FontWeight.w600),
+                          ),
+                          children: _aiSidebarHistory
+                              .take(4)
+                              .map(
+                                (entry) => ListTile(
+                                  dense: true,
+                                  contentPadding: EdgeInsets.zero,
+                                  title: Text(
+                                    entry.question,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                  subtitle: Text(
+                                    '${entry.matches.length} matches',
+                                  ),
+                                  trailing: TextButton(
+                                    onPressed: () {
+                                      setState(() {
+                                        _aiQuestionController.text =
+                                            entry.question;
+                                        _aiSidebarAnswer = entry.answer;
+                                        _aiSidebarMatches =
+                                            List.from(entry.matches);
+                                      });
+                                    },
+                                    child: const Text('Load'),
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      ],
+                      if (_aiSidebarAnswer.isEmpty &&
+                          _aiSidebarMatches.isEmpty &&
+                          !_aiSidebarLoading)
+                        Text(
+                          'Ask a question to get an answer and jump to a node.',
+                          style: widget.theme.textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildAiMatchTile(
+      EnhancedDecisionTreeEngine engine, _AiMatch match) {
+    return ListTile(
+      dense: true,
+      contentPadding: EdgeInsets.zero,
+      title: Text(
+        match.label,
+        maxLines: 2,
+        overflow: TextOverflow.ellipsis,
+      ),
+      subtitle: Text(
+        '${match.id}\n${match.reason}\nScore: ${match.score}${match.aiSuggested ? ' (AI)' : ''}',
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+      ),
+      trailing: const Icon(Icons.arrow_forward, size: 16),
+      onTap: () {
+        engine.navigateToIntent(match.id);
+        setState(() {});
       },
     );
   }
@@ -956,6 +1314,252 @@ class _EnhancedDecisionTreeUIState extends State<EnhancedDecisionTreeUI>
     );
   }
 
+  Future<void> _askRightSidebarAI(EnhancedDecisionTreeEngine engine) async {
+    final query = _aiQuestionController.text.trim();
+    if (query.isEmpty) {
+      setState(() {
+        _aiSidebarAnswer = 'Please enter a question.';
+        _aiSidebarMatches = [];
+      });
+      return;
+    }
+
+    setState(() {
+      _aiSidebarLoading = true;
+    });
+
+    final localCandidates =
+        _findNodeMatches(engine, query, includeMetadata: _aiScopeMetadata);
+    final candidateText = localCandidates
+        .take(12)
+        .map((match) => '- ${match.id}: ${match.label}')
+        .join('\n');
+
+    final intent = engine.currentIntent as Map<String, dynamic>?;
+    final question = intent?['question']?.toString().trim() ?? '';
+    final domain =
+        (intent?['context'] as Map<String, dynamic>?)?['domain']?.toString() ??
+            'general';
+
+    final prompt = '''
+Question from user: $query
+
+Current node question: $question
+Domain: $domain
+
+Pick 1-5 relevant node IDs from the candidate list and explain why.
+Return JSON only in this schema:
+{"answer":"...","matches":[{"id":"...","reason":"..."}]}
+
+Candidates:
+$candidateText
+''';
+
+    final response = await _aiAgent.getAIResponse(
+      prompt,
+      context: 'Treeclick right sidebar assistant',
+    );
+
+    final parsed = _parseAiAssistantResponse(response);
+    final mergedMatches = _mergeAiMatches(
+      engine,
+      localCandidates,
+      parsed.matches,
+    );
+
+    setState(() {
+      _aiSidebarLoading = false;
+      _aiSidebarAnswer = parsed.answer;
+      _aiSidebarMatches = mergedMatches;
+      _aiSidebarHistory.insert(
+        0,
+        _AiSidebarEntry(
+          question: query,
+          answer: parsed.answer,
+          matches: mergedMatches,
+        ),
+      );
+      if (_aiSidebarHistory.length > 6) {
+        _aiSidebarHistory.removeLast();
+      }
+    });
+  }
+
+  List<_AiMatch> _findNodeMatches(
+      EnhancedDecisionTreeEngine engine, String query,
+      {required bool includeMetadata}) {
+    final cleaned = query.trim().toLowerCase();
+    if (cleaned.isEmpty) return [];
+
+    final tokens = cleaned
+        .split(RegExp(r'[^a-z0-9]+'))
+        .where((token) => token.length > 2)
+        .toList();
+
+    final matches = <_AiMatch>[];
+
+    engine.intentsMap.forEach((id, intent) {
+      if (intent is! Map<String, dynamic>) return;
+      final text = _intentSearchText(intent, includeMetadata).toLowerCase();
+      int score = 0;
+      if (text.contains(cleaned)) {
+        score += 6;
+      }
+      for (final token in tokens) {
+        if (text.contains(token)) {
+          score += 1;
+        }
+      }
+      if (score > 0) {
+        final scaledScore = (score * 10).clamp(0, 100);
+        matches.add(
+          _AiMatch(
+            id: id,
+            label: _intentLabel(intent),
+            score: scaledScore,
+            reason: _buildMatchReason(text, cleaned, tokens),
+            aiSuggested: false,
+          ),
+        );
+      }
+    });
+
+    matches.sort((a, b) {
+      final byScore = b.score.compareTo(a.score);
+      if (byScore != 0) return byScore;
+      return a.id.compareTo(b.id);
+    });
+
+    return matches.length > 6 ? matches.sublist(0, 6) : matches;
+  }
+
+  String _intentLabel(Map<String, dynamic> intent) {
+    final question = intent['question']?.toString().trim();
+    if (question != null && question.isNotEmpty) {
+      return question;
+    }
+    final name = intent['name']?.toString().trim();
+    if (name != null && name.isNotEmpty) {
+      return name;
+    }
+    return intent['id']?.toString() ?? 'Untitled node';
+  }
+
+  String _intentSearchText(Map<String, dynamic> intent, bool includeMetadata) {
+    final buffer = StringBuffer();
+    buffer.write(intent['id']?.toString() ?? '');
+    buffer.write(' ');
+    buffer.write(intent['name']?.toString() ?? '');
+    buffer.write(' ');
+    buffer.write(intent['question']?.toString() ?? '');
+    if (includeMetadata) {
+      final references = _readListDynamic(intent['references'])
+          .map((item) => item.toString())
+          .join(' ');
+      final tags = _readListDynamic(intent['tags'])
+          .map((item) => item.toString())
+          .join(' ');
+      final roles = _readListDynamic(intent['roles'])
+          .map((item) => item.toString())
+          .join(' ');
+      buffer.write(' ');
+      buffer.write(references);
+      buffer.write(' ');
+      buffer.write(tags);
+      buffer.write(' ');
+      buffer.write(roles);
+    }
+    return buffer.toString();
+  }
+
+  String _buildMatchReason(
+      String text, String cleaned, List<String> tokens) {
+    if (text.contains(cleaned)) {
+      return 'Exact phrase match.';
+    }
+    final matched = <String>[];
+    for (final token in tokens) {
+      if (matched.length >= 3) break;
+      if (text.contains(token)) {
+        matched.add(token);
+      }
+    }
+    if (matched.isNotEmpty) {
+      return 'Matched tokens: ${matched.join(', ')}';
+    }
+    return 'Related match.';
+  }
+
+  _AiAssistantResponse _parseAiAssistantResponse(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.startsWith('{') && trimmed.endsWith('}')) {
+      try {
+        final decoded = jsonDecode(trimmed);
+        if (decoded is Map<String, dynamic>) {
+          return _AiAssistantResponse.fromJson(decoded, rawFallback: raw);
+        }
+      } catch (_) {}
+    }
+    final start = trimmed.indexOf('{');
+    final end = trimmed.lastIndexOf('}');
+    if (start >= 0 && end > start) {
+      try {
+        final jsonChunk = trimmed.substring(start, end + 1);
+        final decoded = jsonDecode(jsonChunk);
+        if (decoded is Map<String, dynamic>) {
+          return _AiAssistantResponse.fromJson(decoded, rawFallback: raw);
+        }
+      } catch (_) {}
+    }
+    return _AiAssistantResponse(
+      answer: raw,
+      matches: [],
+    );
+  }
+
+  List<_AiMatch> _mergeAiMatches(
+    EnhancedDecisionTreeEngine engine,
+    List<_AiMatch> local,
+    List<_AiSuggestion> aiMatches,
+  ) {
+    final byId = {for (final match in local) match.id: match};
+    for (final ai in aiMatches) {
+      final existing = byId[ai.id];
+      if (existing != null) {
+        byId[ai.id] = existing.copyWith(
+          score: _boostScore(existing.score, 50),
+          reason: ai.reason.isNotEmpty ? ai.reason : existing.reason,
+          aiSuggested: true,
+        );
+        continue;
+      }
+      final intent = engine.intentsMap[ai.id];
+      if (intent is Map<String, dynamic>) {
+        byId[ai.id] = _AiMatch(
+          id: ai.id,
+          label: _intentLabel(intent),
+          score: 80,
+          reason: ai.reason.isNotEmpty ? ai.reason : 'AI suggested match.',
+          aiSuggested: true,
+        );
+      }
+    }
+
+    final merged = byId.values.toList();
+    merged.sort((a, b) {
+      final byScore = b.score.compareTo(a.score);
+      if (byScore != 0) return byScore;
+      return a.id.compareTo(b.id);
+    });
+
+    return merged.length > 8 ? merged.sublist(0, 8) : merged;
+  }
+
+  int _boostScore(int base, int boost) {
+    final score = base + boost;
+    return score.clamp(0, 100);
+  }
+
   Future<void> _requestAIInsight(EnhancedDecisionTreeEngine engine) async {
     final intent = engine.currentIntent as Map<String, dynamic>?;
     final question = intent?['question']?.toString().trim() ?? '';
@@ -993,7 +1597,6 @@ Summarize the decision step and provide:
 
 $glossaryPrompt
 
-Node: $nodeId
 Domain: $domain
 Risk: $risk
 Roles: ${roles.isEmpty ? 'none' : roles.join(', ')}
@@ -1171,42 +1774,30 @@ Undefined abbreviations (if encountered, state \"unknown\"): $undefinedList
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    decoration: BoxDecoration(
-                      color: widget.theme.colorScheme.primary.withOpacity(0.12),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      'Node: $nodeId',
-                      style: widget.theme.textTheme.bodySmall?.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: widget.theme.colorScheme.primary,
-                      ),
-                    ),
+              if (_showDeepReasoning && explanations.isNotEmpty)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: Tooltip(
+                    message: explanations.join('\n'),
+                    child: const Icon(Icons.info_outline),
                   ),
-                  const Spacer(),
-                  if (_showDeepReasoning && explanations.isNotEmpty)
-                    Tooltip(
-                      message: explanations.join('\n'),
-                      child: const Icon(Icons.info_outline),
-                    ),
-                ],
-              ),
+                ),
               const SizedBox(height: 12),
               if (_mode != DisplayMode.basic)
                 _buildConfidenceBar(confidence),
               const SizedBox(height: 12),
-              Text(
-                question?.isNotEmpty == true
-                    ? question!
-                    : 'No question available for this node.',
-                style: widget.theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  height: 1.4,
+              Align(
+                alignment: _questionAlignment(_questionTextPosition),
+                child: Text(
+                  question?.isNotEmpty == true
+                      ? question!
+                      : 'No question available for this node.',
+                  textAlign: _questionTextAlign(_questionTextPosition),
+                  style: widget.theme.textTheme.headlineSmall?.copyWith(
+                    fontSize: _questionFontSize,
+                    fontWeight: _fontWeightFor(_questionFontWeight),
+                    height: 1.4,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
@@ -1383,11 +1974,14 @@ Undefined abbreviations (if encountered, state \"unknown\"): $undefinedList
               if (transitions.isNotEmpty)
                 _buildDynamicListSection('Transitions', transitions),
               if (related.isNotEmpty)
-                _buildListSection('Related nodes', related),
+                _buildListSection(
+                    'Related nodes', _resolveNodeLabels(engine, related)),
               if (fallback.isNotEmpty)
-                _buildListSection('Fallback nodes', fallback),
+                _buildListSection(
+                    'Fallback nodes', _resolveNodeLabels(engine, fallback)),
               if (escalation.isNotEmpty)
-                _buildListSection('Escalation nodes', escalation),
+                _buildListSection(
+                    'Escalation nodes', _resolveNodeLabels(engine, escalation)),
               if (stateUpdates.isNotEmpty)
                 _buildMapSection('State updates', stateUpdates),
               if (explanations.isNotEmpty)
@@ -1557,6 +2151,20 @@ Undefined abbreviations (if encountered, state \"unknown\"): $undefinedList
     final onYes = intent?['on_yes']?.toString();
     final onNo = intent?['on_no']?.toString();
     final related = _readList(intent?['related_nodes']);
+    final yesLabel = _decisionPreviewText(engine, onYes);
+    final noLabel = _decisionPreviewText(engine, onNo);
+    final relatedLabels = _resolveNodeLabels(engine, related);
+    final currentLabel = (() {
+      final question = intent?['question']?.toString().trim();
+      if (question != null && question.isNotEmpty) {
+        return question;
+      }
+      final name = intent?['name']?.toString().trim();
+      if (name != null && name.isNotEmpty) {
+        return name;
+      }
+      return 'Current step';
+    })();
 
     return Padding(
       padding: const EdgeInsets.only(top: 16),
@@ -1569,13 +2177,13 @@ Undefined abbreviations (if encountered, state \"unknown\"): $undefinedList
                 ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
-          Text('Current: ${engine.currentIntentId ?? '-'}'),
+          Text('Current: $currentLabel'),
           const SizedBox(height: 6),
-          Text('Yes → ${onYes ?? '-'}'),
-          Text('No  → ${onNo ?? '-'}'),
-          if (related.isNotEmpty) ...[
+          Text('Yes -> $yesLabel'),
+          Text('No  -> $noLabel'),
+          if (relatedLabels.isNotEmpty) ...[
             const SizedBox(height: 6),
-            Text('Related: ${related.join(', ')}'),
+            Text('Related: ${relatedLabels.join(', ')}'),
           ],
         ],
       ),
@@ -2316,6 +2924,93 @@ Return ONLY the target id.
       ),
     );
   }
+}
+
+class _AiMatch {
+  final String id;
+  final String label;
+  final int score;
+  final String reason;
+  final bool aiSuggested;
+
+  _AiMatch({
+    required this.id,
+    required this.label,
+    required this.score,
+    required this.reason,
+    required this.aiSuggested,
+  });
+
+  _AiMatch copyWith({
+    int? score,
+    String? reason,
+    bool? aiSuggested,
+  }) {
+    return _AiMatch(
+      id: id,
+      label: label,
+      score: score ?? this.score,
+      reason: reason ?? this.reason,
+      aiSuggested: aiSuggested ?? this.aiSuggested,
+    );
+  }
+}
+
+class _AiSuggestion {
+  final String id;
+  final String reason;
+
+  _AiSuggestion({
+    required this.id,
+    required this.reason,
+  });
+}
+
+class _AiAssistantResponse {
+  final String answer;
+  final List<_AiSuggestion> matches;
+
+  _AiAssistantResponse({
+    required this.answer,
+    required this.matches,
+  });
+
+  factory _AiAssistantResponse.fromJson(Map<String, dynamic> json,
+      {required String rawFallback}) {
+    final answer = json['answer']?.toString().trim();
+    final matchList = <_AiSuggestion>[];
+    final rawMatches = json['matches'];
+    if (rawMatches is List) {
+      for (final item in rawMatches) {
+        if (item is Map<String, dynamic>) {
+          final id = item['id']?.toString().trim() ?? '';
+          if (id.isEmpty) continue;
+          matchList.add(
+            _AiSuggestion(
+              id: id,
+              reason: item['reason']?.toString().trim() ?? '',
+            ),
+          );
+        }
+      }
+    }
+    return _AiAssistantResponse(
+      answer: answer?.isNotEmpty == true ? answer! : rawFallback,
+      matches: matchList,
+    );
+  }
+}
+
+class _AiSidebarEntry {
+  final String question;
+  final String answer;
+  final List<_AiMatch> matches;
+
+  _AiSidebarEntry({
+    required this.question,
+    required this.answer,
+    required this.matches,
+  });
 }
 
 enum _IssueType { selfLoop, homeRoute, exitRoute, nullBranch, missingRef }
